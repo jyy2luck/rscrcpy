@@ -2,6 +2,9 @@ use super::*;
 use portable_pty::{native_pty_system, CommandBuilder, PtySize};
 use std::sync::mpsc;
 
+mod terminal;
+use terminal::read_recording_log;
+
 #[derive(Clone, Debug, Deserialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RecordingRequest {
@@ -95,7 +98,9 @@ impl Backend {
             })
             .map_err(|e| format!("无法创建录屏控制终端：{e}"))?;
         let reader = pair.master.try_clone_reader().map_err(|e| e.to_string())?;
-        let writer = pair.master.take_writer().map_err(|e| e.to_string())?;
+        let writer = Arc::new(Mutex::new(
+            pair.master.take_writer().map_err(|e| e.to_string())?,
+        ));
         let mut command = CommandBuilder::new(&scrcpy);
         command.args(args);
         for (key, value) in &settings.environment {
@@ -113,6 +118,12 @@ impl Backend {
             .create_new(true)
             .open(&path)
             .map_err(|e| format!("无法创建录屏文件：{e}"))?;
+        let log = Arc::new(Mutex::new(ProcessLog::default()));
+        if let Ok(mut log) = log.lock() {
+            log.push_line(format!("启动录屏：{}", scrcpy.display()));
+        }
+        // ConPTY may query the terminal while CreateProcessW is still starting the client.
+        let reader_thread = read_recording_log(reader, Arc::clone(&writer), Arc::clone(&log));
         let child = match pair.slave.spawn_command(command) {
             Ok(child) => child,
             Err(error) => {
@@ -134,8 +145,6 @@ impl Backend {
         };
         let state = Arc::new(Mutex::new(info.clone()));
         let (stop, control) = mpsc::channel();
-        let log = Arc::new(Mutex::new(ProcessLog::default()));
-        let reader_thread = read_log(reader, Arc::clone(&log));
         recordings.insert(
             id,
             RecordingSession {
@@ -305,8 +314,8 @@ pub(super) fn recording_args(
 
 fn supervise_recording(
     mut child: Box<dyn portable_pty::Child + Send + Sync>,
-    _master: Box<dyn portable_pty::MasterPty + Send>,
-    mut writer: Box<dyn Write + Send>,
+    master: Box<dyn portable_pty::MasterPty + Send>,
+    writer: Arc<Mutex<Box<dyn Write + Send>>>,
     control: mpsc::Receiver<()>,
     info: Arc<Mutex<RecordingInfo>>,
     log: Arc<Mutex<ProcessLog>>,
@@ -327,7 +336,7 @@ fn supervise_recording(
             Ok(None) => {}
         }
         if stopped_at.is_none() && control.try_recv().is_ok() {
-            if let Err(error) = interrupt_recording(child.as_ref(), writer.as_mut()) {
+            if let Err(error) = interrupt_recording(child.as_ref(), &writer) {
                 failure = Some(format!("无法发送停止请求：{error}"));
             }
             stopped_at = Some(Instant::now());
@@ -358,6 +367,9 @@ fn supervise_recording(
         }
         thread::sleep(Duration::from_millis(100));
     };
+    // Close ConPTY while the reader is still draining, so its final output reaches EOF.
+    drop(master);
+    drop(writer);
     let deadline = Instant::now() + Duration::from_secs(2);
     while !reader.is_finished() && Instant::now() < deadline {
         thread::sleep(Duration::from_millis(20));
@@ -366,6 +378,13 @@ fn supervise_recording(
         state.bytes = fs::metadata(&state.path).map_or(0, |m| m.len());
         state.duration_seconds = recording_at.map_or(0, |at| at.elapsed().as_secs());
         state.logs = log.lines.iter().cloned().collect();
+        let diagnostic = format!(
+            "录屏进程退出：{}；视频文件：{} 字节",
+            exit.as_ref()
+                .map_or_else(|| "未正常退出".into(), |exit| exit.exit_code().to_string()),
+            state.bytes
+        );
+        state.logs.push(diagnostic);
         let valid = failure.is_none()
             // On Windows Ctrl-C may close the ADB client before scrcpy's quit event.
             && exit.is_some_and(|e| e.success() || stopped_at.is_some())
@@ -395,7 +414,10 @@ fn supervise_recording(
     }
 }
 
-fn interrupt_recording(child: &dyn portable_pty::Child, writer: &mut dyn Write) -> Result<()> {
+fn interrupt_recording(
+    child: &dyn portable_pty::Child,
+    writer: &Mutex<Box<dyn Write + Send>>,
+) -> Result<()> {
     #[cfg(unix)]
     {
         let _ = writer;
@@ -414,6 +436,7 @@ fn interrupt_recording(child: &dyn portable_pty::Child, writer: &mut dyn Write) 
     {
         let _ = child;
         // ConPTY delivers Ctrl-C to scrcpy's Windows console handler.
+        let mut writer = writer.lock().map_err(|e| e.to_string())?;
         writer
             .write_all(b"\x03")
             .and_then(|()| writer.flush())

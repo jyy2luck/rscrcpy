@@ -103,6 +103,22 @@ struct ProcessLog {
     recording_failed: bool,
 }
 
+impl ProcessLog {
+    fn push_line(&mut self, line: String) {
+        self.recording_started |= line.contains("Recording started to ");
+        self.recording_complete |= line.contains("Recording complete to ");
+        self.recording_failed |= line.contains("Recording failed to ");
+        // Client stdout is buffered when piped; the server device line arrives promptly.
+        self.ready |= line.contains("Renderer:")
+            || line.contains("Texture:")
+            || line.contains("[server] INFO: Device:");
+        self.lines.push_back(line);
+        if self.lines.len() > 150 {
+            self.lines.pop_front();
+        }
+    }
+}
+
 struct Session {
     serial: String,
     child: Child,
@@ -701,17 +717,7 @@ fn read_log(
                 break;
             };
             if let Ok(mut log) = log.lock() {
-                log.recording_started |= line.contains("Recording started to ");
-                log.recording_complete |= line.contains("Recording complete to ");
-                log.recording_failed |= line.contains("Recording failed to ");
-                // Client stdout is buffered when piped; the server device line arrives promptly.
-                log.ready |= line.contains("Renderer:")
-                    || line.contains("Texture:")
-                    || line.contains("[server] INFO: Device:");
-                log.lines.push_back(line);
-                if log.lines.len() > 150 {
-                    log.lines.pop_front();
-                }
+                log.push_line(line);
             }
         }
     })
