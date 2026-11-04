@@ -1,0 +1,87 @@
+# Escrcpy Rust
+
+使用 **Rust + Tauri 2 + Vue 3 + Element Plus** 重构 Escrcpy。重构版位于 `escrcpy-rust/`，与原 Electron 项目 `escrcpy/` 同级，各自使用独立 Git 仓库。原版通过 `../escrcpy/` 提供参考和工具资源，以下命令均在 `escrcpy-rust/` 内执行。
+
+本轮完成的功能：
+
+| 模块 | 已实现 |
+| --- | --- |
+| 设备与无线 | USB／无线设备、状态与搜索、备注、详情与屏幕预览、历史记录与配置迁移、批量操作、手动连接、配对码、二维码、mDNS 发现、USB 转无线、启动重连与自动投屏 |
+| 控制栏 | 返回／主页／最近任务、通知、音量、亮灭屏、横竖屏、截图并复制图片、应用／文件／终端入口、重启确认、拖动排序、置顶浮动窗口 |
+| APK／应用 | 多 APK 安装任务、启动器应用列表与名称、按 Android 用户显示、手机内启动、独立虚拟显示器、方向与应用独立配置 |
+| 文件管理 | 路径／面包屑／前进后退、搜索与排序、收藏与最近路径、新建／重命名／复制／移动／删除、UTF-8 文本编辑与冲突检测、预览、文件和目录递归上传下载、桌面拖入、进度与取消 |
+| 终端 | xterm + Rust PTY，本机与设备终端、多标签、输入／Ctrl-C／缩放、切换页面保留会话、关闭时清理前台进程 |
+| 配置体系 | 全局 → 设备 → 应用继承、逐项独立设置、恢复继承、视频／音频／设备／输入／窗口／虚拟显示器参数、追加参数与环境变量、JSON 导入导出、原 Electron 常用配置与应用配置迁移 |
+
+投屏仍使用外部 scrcpy / SDL 窗口，Rust 管理工具进程与任务。技术对比与架构见 [调研与选型记录](docs/architecture.md)。
+
+## 开发与构建
+
+需要 Node.js 22.12+、pnpm 10、Rust stable，以及 [Tauri 平台开发依赖](https://v2.tauri.app/start/prerequisites/)。macOS 需要 Xcode；Windows 需要 C++ Build Tools / WebView2；Linux 需要 WebKitGTK 4.1 等依赖。
+
+```sh
+pnpm install
+pnpm dev
+pnpm check
+pnpm tauri build --bundles app
+```
+
+`pnpm dev:web` 仅预览界面，没有设备控制能力。`pnpm check` 准备工具、检查 Rust 格式、运行后端测试并构建前端；额外可执行 `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`。
+
+产物位于 `src-tauri/target/release/bundle/`。工具从 `../escrcpy/desktop/electron/resources/extra/` 按目标平台复制，因此开发和构建时需保留同级参考目录；打包后无需 Node.js 或参考目录。Linux 需在对应平台构建。
+
+### Windows x64 安装包
+
+在安装了 Rust MSVC 工具链和 C++ Build Tools 的 Windows 上运行：
+
+```sh
+pnpm install
+pnpm build:windows
+```
+
+也可在 macOS 上通过 LLVM 和 cargo-xwin 交叉编译（需要已安装 uv）：
+
+```sh
+brew install llvm nsis
+uv tool install cargo-xwin
+rustup target add x86_64-pc-windows-msvc
+PATH="$(brew --prefix llvm)/bin:$PATH" pnpm build:windows --runner cargo-xwin
+```
+
+确保 `cargo-xwin` 在 PATH 中；首次构建会下载 Windows SDK／CRT。安装包位于 `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/nsis/`，提供简体中文／英文安装界面，安装到当前用户目录，并包含 Windows 版 adb、scrcpy 和所需 DLL。目标系统缺少 WebView2 时，安装器会联网下载安装运行时。当前未配置代码签名。
+
+### Windows x64 免安装版
+
+当前免安装 ZIP 位于 `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/portable/Escrcpy-Rust_0.1.0_x64-portable.zip`。完整解压后双击 `escrcpy-rust.exe`，保留同目录下的 `tools/`，无需安装本应用、Node.js、Rust 或 adb／scrcpy。
+
+适用于 Windows 10／11 x64，界面需要系统已有 Microsoft Edge WebView2 Runtime；此 ZIP 未包含运行时，缺少时需另行安装。配置仍保存在当前用户的 AppData 中，与安装版共用。压缩包内附使用说明。
+
+## 验证
+
+2026-11-03 在 macOS arm64 上完成 24 项后端自动化测试、Clippy 和浏览器模拟 IPC 界面检查；已启动 Release 应用，核对真机列表、应用列表、设备终端的 Ctrl-C／粘贴输入／命令回显、浮动控制栏和退出清理。在已授权的三星 SM-X205C（Android 14）上通过：设备信息、PNG 截图、USB 投屏启停、包含中文和引号的文件名、递归上传下载、文本编辑与冲突检测、重命名与复制、设备 PTY 输入／缩放／退出、测试 APK 安装与应用名称、手机启动与独立虚拟显示器投屏。测试数据和无权限测试应用已清理。
+
+同日通过 macOS 交叉编译生成 Windows x64 NSIS 安装包，并完成归档完整性检查、解包比对主程序及全部 12 个工具文件；尚未在 Windows 上安装或运行验证。
+
+免安装 ZIP 使用同一份独立主程序和 Windows 工具，已通过 ZIP 完整性检查及全部文件逐字节比对，尚未在 Windows 上运行验证。
+
+无线 TCP/IP 实测返回 `Host is down`，已恢复 USB 模式；不能据此认定无线投屏已通过。二维码／配对码流程已实现并检查界面与参数校验，尚未完成真实配对；多 Android 用户仅有模拟验证。Windows／Linux、音频与全部控制键尚未实机验证。
+
+可重复运行的真机测试（普通测试默认跳过）：
+
+```sh
+ESCRCPY_SMOKE_SERIAL=设备序列号 \
+ESCRCPY_SMOKE_TOOLS="$PWD/src-tauri/resources/tools" \
+cargo test --manifest-path src-tauri/Cargo.toml real_device_smoke -- --ignored --nocapture
+```
+
+`real_device_workspace` 还需 `ESCRCPY_SMOKE_APK` 指向包名为 `io.github.escrcpy.rebuild.smoketest` 的临时可启动 APK；会创建专用目录、安装并启动测试应用，然后清理。若该包名已存在则拒绝替换。`real_device_wireless` 会临时启用 TCP/IP 调试并在结束时恢复 USB，请单独运行，要求电脑与设备网络互通。
+
+## 数据与边界
+
+配置位于 Tauri 应用配置目录的 `settings.json`，设置页显示完整路径。默认保存到系统图片目录下的 `Escrcpy Rust`。旧 Electron 配置仅在主动导入时读取；导入替换 Rust 当前配置，建议先导出备份。原文件不会被修改。未知旧版扩展字段未承诺兼容。
+
+文本编辑上限 1 MiB，预览上限 32 MiB。传输不自动跟随符号链接；默认拒绝覆盖同名文件。取消或失败会保留已完成项，清理正在写入的临时文件。工具和文件操作按当前用户权限运行。
+
+尚未迁移反向供网、录屏／摄像头专用流程、托盘、自动更新、全局快捷键和窗口编排。内嵌投屏、AI、自动化所需部分源码未在参考仓库中提供，需单独实现；本轮不代表原版全功能对齐。
+
+沿用原仓库 Apache-2.0 许可。原图标和工具来自 Escrcpy；重新分发还需保留 adb、scrcpy、SDL、FFmpeg 等依赖要求的许可声明。当前生成本地应用，尚未配置分发签名与公证。
