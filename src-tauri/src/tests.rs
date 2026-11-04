@@ -63,7 +63,7 @@ struct Fixture {
 impl Fixture {
     fn new() -> Self {
         let root = env::temp_dir().join(format!(
-            "escrcpy rust test {}-{}-{}",
+            "rscrcpy test {}-{}-{}",
             std::process::id(),
             SystemTime::now()
                 .duration_since(UNIX_EPOCH)
@@ -516,7 +516,7 @@ fn recursive_transfers_cancel_and_install_failures_are_reported() {
         .unwrap()
         .file_name()
         .to_string_lossy()
-        .contains("escrcpy-")));
+        .contains("rscrcpy-")));
     fs::remove_file(fixture.backend.tools_dir.join("slow")).unwrap();
     let apk = fixture.root.join("bad.apk");
     fs::write(&apk, "not an apk").unwrap();

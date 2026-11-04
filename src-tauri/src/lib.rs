@@ -139,7 +139,7 @@ async fn open_control(app: tauri::AppHandle, serial: String) -> Result<(), Strin
         label,
         tauri::WebviewUrl::App(format!("index.html?{}", url.query().unwrap_or("")).into()),
     )
-    .title(format!("设备控制 · {serial}"))
+    .title(format!("Rscrcpy · 设备控制 · {serial}"))
     .inner_size(560.0, 220.0)
     .min_inner_size(360.0, 180.0)
     .always_on_top(true)
@@ -255,7 +255,7 @@ pub fn run() {
                 .path()
                 .picture_dir()
                 .unwrap_or_else(|_| config_dir.clone())
-                .join("Escrcpy Rust");
+                .join("Rscrcpy");
             app.manage(Arc::new(
                 Backend::new(
                     config_dir,
@@ -323,7 +323,7 @@ pub fn run() {
             }
         })
         .build(tauri::generate_context!())
-        .expect("无法启动 Escrcpy Rust")
+        .expect("无法启动 Rscrcpy")
         .run(|app, event| {
             if matches!(event, tauri::RunEvent::Exit) {
                 app.state::<Arc<Backend>>().shutdown();

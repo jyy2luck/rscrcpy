@@ -563,7 +563,7 @@ fn mirror_args(serial: &str, settings: &Settings) -> Vec<String> {
         "--serial".into(),
         serial.into(),
         "--window-title".into(),
-        format!("{serial} · Escrcpy Rust"),
+        format!("{serial} · Rscrcpy"),
     ];
     if settings.max_size > 0 {
         args.push(format!("--max-size={}", settings.max_size));

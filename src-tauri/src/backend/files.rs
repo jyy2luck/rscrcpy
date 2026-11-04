@@ -464,7 +464,7 @@ impl Backend {
     ) -> Result<()> {
         let target = mutable_path(target)?;
         let temporary = format!(
-            "{}.escrcpy-{}-{}",
+            "{}.rscrcpy-{}-{}",
             target,
             std::process::id(),
             self.next_id.fetch_add(1, Ordering::Relaxed)

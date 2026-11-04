@@ -52,7 +52,7 @@ function stopQr() { qrEpoch++; clearTimeout(qrTimer); }
 async function beginQr() {
   stopQr(); const epoch = qrEpoch; qrStatus.value = "请用手机无线调试中的「二维码配对设备」扫描";
   const bytes = crypto.getRandomValues(new Uint32Array(2));
-  const name = `ADBQR-escrcpy-${bytes[0].toString(16)}`; const password = String(100000 + bytes[1] % 900000);
+  const name = `ADBQR-rscrcpy-${bytes[0].toString(16)}`; const password = String(100000 + bytes[1] % 900000);
   qr.value = await QRCode.toDataURL(`WIFI:T:ADB;S:${name};P:${password};;`, { width: 220, margin: 2 });
   const deadline = Date.now() + 120000;
   const poll = async () => {

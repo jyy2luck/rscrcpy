@@ -1,8 +1,8 @@
-# Escrcpy Rust
+# Rscrcpy
 
-使用 **Rust + Tauri 2 + Vue 3 + Element Plus** 重构 Escrcpy。重构版位于 `escrcpy-rust/`，与原 Electron 项目 `escrcpy/` 同级，各自使用独立 Git 仓库。原版通过 `../escrcpy/` 提供参考和工具资源，以下命令均在 `escrcpy-rust/` 内执行。
+使用 **Rust + Tauri 2 + Vue 3 + Element Plus** 重构 Escrcpy。重构版位于 `rscrcpy/`，与原 Electron 项目 `escrcpy/` 同级，各自使用独立 Git 仓库。原版通过 `../escrcpy/` 提供参考和工具资源，以下命令均在 `rscrcpy/` 内执行。
 
-本轮完成的功能：
+当前已实现的核心功能（与原版的细节差异及待办见[功能对齐清单](docs/feature-parity.md)）：
 
 | 模块 | 已实现 |
 | --- | --- |
@@ -30,6 +30,17 @@ pnpm tauri build --bundles app
 
 产物位于 `src-tauri/target/release/bundle/`。工具从 `../escrcpy/desktop/electron/resources/extra/` 按目标平台复制，因此开发和构建时需保留同级参考目录；打包后无需 Node.js 或参考目录。Linux 需在对应平台构建。
 
+### macOS 本地包
+
+Apple Silicon 产物为 `src-tauri/target/release/bundle/macos/Rscrcpy.app`，双击可运行；同目录的 `Rscrcpy_0.1.0_macos_arm64.zip` 可完整解压后运行。此包包含 macOS 版 adb／scrcpy，适用于本机验证。
+
+未配置开发者证书时，可在构建后补齐本地临时签名并校验资源封装；这不等于 Developer ID 签名或公证：
+
+```sh
+codesign --force --deep --sign - src-tauri/target/release/bundle/macos/Rscrcpy.app
+codesign --verify --deep --strict src-tauri/target/release/bundle/macos/Rscrcpy.app
+```
+
 ### Windows x64 安装包
 
 在安装了 Rust MSVC 工具链和 C++ Build Tools 的 Windows 上运行：
@@ -52,11 +63,13 @@ PATH="$(brew --prefix llvm)/bin:$PATH" pnpm build:windows --runner cargo-xwin
 
 ### Windows x64 免安装版
 
-当前免安装 ZIP 位于 `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/portable/Escrcpy-Rust_0.1.0_x64-portable.zip`。完整解压后双击 `escrcpy-rust.exe`，保留同目录下的 `tools/`，无需安装本应用、Node.js、Rust 或 adb／scrcpy。
+当前免安装 ZIP 位于 `src-tauri/target/x86_64-pc-windows-msvc/release/bundle/portable/Rscrcpy_0.1.0_x64-portable.zip`。完整解压后双击 `rscrcpy.exe`，保留同目录下的 `tools/`，无需安装本应用、Node.js、Rust 或 adb／scrcpy。
 
 适用于 Windows 10／11 x64，界面需要系统已有 Microsoft Edge WebView2 Runtime；此 ZIP 未包含运行时，缺少时需另行安装。配置仍保存在当前用户的 AppData 中，与安装版共用。压缩包内附使用说明。
 
 ## 验证
+
+2026-11-04 完成 Rscrcpy 改名后的 `pnpm check`（24 项测试通过，3 项真机测试默认跳过），生成 macOS arm64 Release 应用。本机实际启动并核对主窗口／侧栏名称，检查五个页面切换、已有配置与设备历史读取，验证本机 PTY 粘贴命令回显及退出时清理 shell。应用补做本地临时签名后通过严格完整性校验并重新启动；ZIP 解压后再次通过签名校验，内置 adb／scrcpy 可运行。本轮 `adb devices` 未发现在线设备，未重测真机投屏、安装和文件传输。
 
 2026-11-03 在 macOS arm64 上完成 24 项后端自动化测试、Clippy 和浏览器模拟 IPC 界面检查；已启动 Release 应用，核对真机列表、应用列表、设备终端的 Ctrl-C／粘贴输入／命令回显、浮动控制栏和退出清理。在已授权的三星 SM-X205C（Android 14）上通过：设备信息、PNG 截图、USB 投屏启停、包含中文和引号的文件名、递归上传下载、文本编辑与冲突检测、重命名与复制、设备 PTY 输入／缩放／退出、测试 APK 安装与应用名称、手机启动与独立虚拟显示器投屏。测试数据和无权限测试应用已清理。
 
@@ -78,7 +91,9 @@ cargo test --manifest-path src-tauri/Cargo.toml real_device_smoke -- --ignored -
 
 ## 数据与边界
 
-配置位于 Tauri 应用配置目录的 `settings.json`，设置页显示完整路径。默认保存到系统图片目录下的 `Escrcpy Rust`。旧 Electron 配置仅在主动导入时读取；导入替换 Rust 当前配置，建议先导出备份。原文件不会被修改。未知旧版扩展字段未承诺兼容。
+配置位于 Tauri 应用配置目录的 `settings.json`，设置页显示完整路径。默认保存到系统图片目录下的 `Rscrcpy`。旧 Electron 配置仅在主动导入时读取；导入替换 Rust 当前配置，建议先导出备份。原文件不会被修改。未知旧版扩展字段未承诺兼容。
+
+Rscrcpy 沿用重构版早期的应用标识 `io.github.escrcpy-rebuild.desktop`，以继续读取已有配置；已有配置中的保存目录也会保留。原版引用、版权署名与真机测试 APK 标识继续使用其原名称。
 
 文本编辑上限 1 MiB，预览上限 32 MiB。传输不自动跟随符号链接；默认拒绝覆盖同名文件。取消或失败会保留已完成项，清理正在写入的临时文件。工具和文件操作按当前用户权限运行。
 

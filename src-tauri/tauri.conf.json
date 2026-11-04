@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Escrcpy Rust",
+  "productName": "Rscrcpy",
   "version": "0.1.0",
   "identifier": "io.github.escrcpy-rebuild.desktop",
   "build": {
@@ -13,7 +13,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Escrcpy Rust",
+        "title": "Rscrcpy",
         "width": 1140,
         "height": 780,
         "minWidth": 780,

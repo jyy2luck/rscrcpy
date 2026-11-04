@@ -36,7 +36,7 @@ async function saveForm() {
 }
 function reset() { run(async () => { await confirm(global.value ? "重置全局设置？设备记录和独立配置会保留。" : "清除当前独立配置，恢复继承上层设置？"); workspace.runtime = await call("reset_profile", { serial: global.value ? null : scope.value, app: app.value || null }); }); }
 function importConfig() { run(async () => { const path = await open({ filters: [{ name: "配置 JSON", extensions: ["json"] }] }); if (!path) return; await confirm("导入会替换 Rust 版当前配置和设备历史。支持原 Electron 配置；原始文件不会被修改。建议先导出备份。"); workspace.runtime = await call("import_config", { path }); scope.value = "global"; ElMessage.success("配置导入成功"); }); }
-function exportConfig() { run(async () => { const path = await save({ defaultPath: "escrcpy-rust-config.json", filters: [{ name: "JSON", extensions: ["json"] }] }); if (path) { await call("export_config", { path }); ElMessage.success("配置已导出"); } }); }
+function exportConfig() { run(async () => { const path = await save({ defaultPath: "rscrcpy-config.json", filters: [{ name: "JSON", extensions: ["json"] }] }); if (path) { await call("export_config", { path }); ElMessage.success("配置已导出"); } }); }
 function choose(field, directory) { run(async () => { const path = await open({ directory, multiple: false }); if (path) form.value[field] = path; }); }
 </script>
 

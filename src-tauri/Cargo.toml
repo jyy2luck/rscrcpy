@@ -1,12 +1,12 @@
 [package]
-name = "escrcpy-rust"
+name = "rscrcpy"
 version = "0.1.0"
 description = "Android device manager powered by Rust and scrcpy"
 edition = "2021"
 license = "Apache-2.0"
 
 [lib]
-name = "escrcpy_rust_lib"
+name = "rscrcpy_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 
 [build-dependencies]
