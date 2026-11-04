@@ -76,11 +76,13 @@ PATH="$(brew --prefix llvm)/bin:$PATH" pnpm build:windows --runner cargo-xwin
 
 适用于 Windows 10／11 x64，界面需要系统已有 Microsoft Edge WebView2 Runtime；此 ZIP 未包含运行时，缺少时需另行安装。配置仍保存在当前用户的 AppData 中，与安装版共用。压缩包内附使用说明。
 
-当前源码中的录屏与终端依赖 ConPTY，要求 Windows 10 1809 或更新系统。本轮更新了 macOS 包，Windows 既有产物尚未重新打包。
+当前源码中的录屏与终端依赖 ConPTY，要求 Windows 10 1809 或更新系统。本轮已更新 macOS 包及 Windows 免安装 ZIP，Windows NSIS 安装包尚未更新。
 
 ## 验证
 
-2026-11-04 录屏交互改为直接使用已保存偏好的一键开始／停止，移除设置弹窗与独立录屏页；左下角仅保留版本号。`pnpm check` 通过，新增交互自检覆盖主窗口／浮动栏、设备有效偏好、重复点击、失败重试、停止状态与文件定位回调。在同一台三星真机上从设备行和浮动栏分别录制并停止，两段带 AAC 音轨的 MP4 均通过 ffprobe 检查和按原始时间基准完整解码；浮动栏启动录制时主窗口保持在偏好设置。Mac 包与 ZIP 已更新，Windows 包未更新。
+2026-11-04 Windows x64 免安装 ZIP 已基于 `9c6b00e` 重新生成，包含一键录屏交互和左下角文案调整。主程序通过 Windows MSVC Release 交叉编译；ZIP 解压后的全部 16 个文件与打包源逐字节一致，已检查主程序／scrcpy 的 x64 架构、ADB 与其 DLL 的位数匹配及工具依赖。尚未在 Windows 实机启动，录屏的 ConPTY 停止流程仍待实机验证。
+
+2026-11-04 录屏交互改为直接使用已保存偏好的一键开始／停止，移除设置弹窗与独立录屏页；左下角仅保留版本号。`pnpm check` 通过，新增交互自检覆盖主窗口／浮动栏、设备有效偏好、重复点击、失败重试、停止状态与文件定位回调。在同一台三星真机上从设备行和浮动栏分别录制并停止，两段带 AAC 音轨的 MP4 均通过 ffprobe 检查和按原始时间基准完整解码；浮动栏启动录制时主窗口保持在偏好设置。当时 Mac 包与 ZIP 已更新，Windows 包尚未更新。
 
 2026-11-04 录屏实现通过 27 项后端测试、Clippy、前端构建及 Windows x64 MSVC 交叉编译检查。在三星 SM-X205C（Android 14）上验证了 MP4 定时停止、MKV 手动停止、带 AAC 音轨的 MP4 退出保存；全部文件通过 ffprobe 时长／轨道检查及 FFmpeg 完整解码。更新后的 macOS Release 包已启动并检查录屏页面、选项对话框及保存结果，本机包生成的两段带声音 MP4 也通过完整解码。Mac ZIP 已解压并通过严格签名完整性校验。Windows 的 ConPTY 停止流程尚未实机验证。
 
