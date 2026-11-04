@@ -332,9 +332,9 @@ impl Backend {
         command.args(args);
         command.envs(&settings.environment);
         command.env("ADB", adb);
+        command.env("SCRCPY_ICON_DIR", &self.tools_dir);
         if scrcpy.parent() == Some(self.tools_dir.as_path()) {
             command.env("SCRCPY_SERVER_PATH", self.tools_dir.join("scrcpy-server"));
-            command.env("SCRCPY_ICON_PATH", self.tools_dir.join("scrcpy.png"));
         }
         command
             .stdout(Stdio::piped())

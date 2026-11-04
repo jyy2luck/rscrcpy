@@ -1,0 +1,206 @@
+[
+  {
+    "tab": "devices",
+    "theme": "light",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "模板装饰：等宽小字标签 6 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "apps",
+    "theme": "light",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "files",
+    "theme": "light",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "terminal",
+    "theme": "light",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "settings",
+    "theme": "light",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "devices",
+    "theme": "dark",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "模板装饰：等宽小字标签 6 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "apps",
+    "theme": "dark",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "files",
+    "theme": "dark",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "terminal",
+    "theme": "dark",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "settings",
+    "theme": "dark",
+    "width": 1440,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "devices",
+    "theme": "light",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "模板装饰：等宽小字标签 6 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "apps",
+    "theme": "light",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "files",
+    "theme": "light",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "terminal",
+    "theme": "light",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "settings",
+    "theme": "light",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "devices",
+    "theme": "dark",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "模板装饰：等宽小字标签 6 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "apps",
+    "theme": "dark",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "files",
+    "theme": "dark",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "terminal",
+    "theme": "dark",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "tab": "settings",
+    "theme": "dark",
+    "width": 780,
+    "red": [],
+    "yellow": [
+      "相对路径图片 1 张（['/src-tauri/icons/icon.png']）：要双击打开的单文件交付，挪个目录就全裂，改成 base64 内嵌",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  }
+]

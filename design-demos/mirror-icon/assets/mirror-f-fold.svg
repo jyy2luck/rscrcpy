@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">备选 F · 折屏几何</title>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#F5F6F8"/>
+  <path d="M92 144H256V368H92C80 368 72 360 72 348V164C72 152 80 144 92 144Z" fill="#D46B3D"/>
+  <path d="M256 144L414 102C428 98 440 108 440 122V326C440 336 434 344 424 347L256 392Z" fill="#EF9358"/>
+  <path d="M294 294V176H328V198C340 181 358 175 380 180V216C351 207 330 225 330 253V294Z" fill="#FFFFFF"/>
+</svg>

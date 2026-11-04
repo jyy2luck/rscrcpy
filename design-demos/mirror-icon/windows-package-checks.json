@@ -1,0 +1,257 @@
+{
+  "archive": "src-tauri/target/x86_64-pc-windows-msvc/release/bundle/portable/Rscrcpy_0.1.0_x64-portable-r2.zip",
+  "bytes": 15801024,
+  "mib": 15.07,
+  "sha256": "75e86efd756caa2251d6b50fef0991dae78e3bf9669001384d2253c1c50735d7",
+  "filesVerified": 16,
+  "projectionIconMatchesFinal": true,
+  "architecture": "Windows x64 / bundled ADB x86 with matching x86 DLLs",
+  "pe": [
+    {
+      "file": "rscrcpy.exe",
+      "machine": "0x8664",
+      "imports": [
+        "bcryptprimitives.dll",
+        "ntdll.dll",
+        "kernel32.dll",
+        "ADVAPI32.dll",
+        "user32.dll",
+        "gdi32.dll",
+        "combase.dll",
+        "ole32.dll",
+        "comctl32.dll",
+        "shell32.dll",
+        "dwmapi.dll",
+        "oleaut32.dll",
+        "imm32.dll",
+        "api-ms-win-core-winrt-error-l1-1-0.dll",
+        "shlwapi.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll"
+      ]
+    },
+    {
+      "file": "AdbWinApi.dll",
+      "machine": "0x14c",
+      "imports": [
+        "ole32.dll",
+        "KERNEL32.dll",
+        "SETUPAPI.dll"
+      ]
+    },
+    {
+      "file": "AdbWinUsbApi.dll",
+      "machine": "0x14c",
+      "imports": [
+        "ole32.dll",
+        "KERNEL32.dll",
+        "WINUSB.DLL",
+        "AdbWinApi.DLL"
+      ]
+    },
+    {
+      "file": "SDL3.dll",
+      "machine": "0x8664",
+      "imports": [
+        "ADVAPI32.dll",
+        "GDI32.dll",
+        "IMM32.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ole32.dll",
+        "OLEAUT32.dll",
+        "SETUPAPI.dll",
+        "SHELL32.dll",
+        "USER32.dll",
+        "VERSION.dll",
+        "WINMM.dll"
+      ]
+    },
+    {
+      "file": "adb.exe",
+      "machine": "0x14c",
+      "imports": [
+        "ADVAPI32.dll",
+        "dbghelp.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "ntdll.dll",
+        "SHELL32.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-private-l1-1-0.dll",
+        "api-ms-win-crt-multibyte-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "USER32.dll",
+        "WS2_32.dll",
+        "AdbWinApi.dll",
+        "wlanapi.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "ws2_32.dll",
+        "bcryptprimitives.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "iphlpapi.dll"
+      ]
+    },
+    {
+      "file": "avcodec-62.dll",
+      "machine": "0x8664",
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "ole32.dll",
+        "avutil-60.dll",
+        "swresample-6.dll"
+      ]
+    },
+    {
+      "file": "avformat-62.dll",
+      "machine": "0x8664",
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "avcodec-62.dll",
+        "avutil-60.dll"
+      ]
+    },
+    {
+      "file": "avutil-60.dll",
+      "machine": "0x8664",
+      "imports": [
+        "bcrypt.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "USER32.dll"
+      ]
+    },
+    {
+      "file": "libusb-1.0.dll",
+      "machine": "0x8664",
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll"
+      ]
+    },
+    {
+      "file": "scrcpy.exe",
+      "machine": "0x8664",
+      "imports": [
+        "SDL3.dll",
+        "avcodec-62.dll",
+        "avformat-62.dll",
+        "avutil-60.dll",
+        "swresample-6.dll",
+        "libusb-1.0.dll",
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "SHELL32.dll",
+        "WS2_32.dll"
+      ]
+    },
+    {
+      "file": "swresample-6.dll",
+      "machine": "0x8664",
+      "imports": [
+        "KERNEL32.dll",
+        "msvcrt.dll",
+        "avutil-60.dll"
+      ]
+    }
+  ],
+  "windowsRuntimeTested": false,
+  "dllDependenciesVerified": true,
+  "missingNonSystemDlls": [],
+  "bundledDllArchitectureMatches": true,
+  "applicationIdentifier": "app.rscrcpy.desktop",
+  "settingsAutoSave": true,
+  "embeddedIcons": [
+    {
+      "file": "rscrcpy.exe",
+      "group": 32512,
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "allSizesMatchApproved": true
+    },
+    {
+      "file": "tools/scrcpy.exe",
+      "group": 0,
+      "sizes": [
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          128,
+          128
+        ],
+        [
+          256,
+          256
+        ]
+      ],
+      "allSizesMatchApproved": true
+    }
+  ],
+  "embeddedIconsMatchApproved": true,
+  "scrcpyCodeAndDataUnchanged": true,
+  "archiveExtractedAndCompared": true,
+  "peSectionLayoutVerified": true,
+  "explicitWindowsAppIdentity": true,
+  "runtimeWindowPngMatchesApproved": true
+}

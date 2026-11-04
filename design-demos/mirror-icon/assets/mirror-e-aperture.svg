@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">备选 E · 开口视窗</title>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#242A31"/>
+  <g fill="none" stroke="#EA8751" stroke-width="32" stroke-linecap="round"><path d="M110 214V146H208M304 146H402V214M402 296V364H304M208 364H110V296"/></g>
+  <path d="M218 314V196H252V218C264 201 282 195 304 200V236C275 227 254 245 254 273V314Z" fill="#FFFFFF"/>
+</svg>

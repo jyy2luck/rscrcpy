@@ -1,0 +1,32 @@
+[
+  {
+    "dir": 1,
+    "system": "dark",
+    "actual": "dark"
+  },
+  {
+    "dir": 1,
+    "system": "light",
+    "actual": "light"
+  },
+  {
+    "dir": 2,
+    "system": "dark",
+    "actual": "dark"
+  },
+  {
+    "dir": 2,
+    "system": "light",
+    "actual": "light"
+  },
+  {
+    "dir": 3,
+    "system": "dark",
+    "actual": "dark"
+  },
+  {
+    "dir": 3,
+    "system": "light",
+    "actual": "light"
+  }
+]

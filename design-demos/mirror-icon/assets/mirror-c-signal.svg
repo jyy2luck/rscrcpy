@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Rscrcpy 投屏 · 信号视窗</title>
+  <desc id="desc">铜橙色底上的白色屏幕线框、投屏弧线和小写 r，将主程序的实心符号改写为线框视窗。</desc>
+  <defs>
+    <linearGradient id="copper" x1="366" y1="105" x2="130" y2="418" gradientUnits="userSpaceOnUse"><stop stop-color="#F59B5D"/><stop offset=".48" stop-color="#E57843"/><stop offset="1" stop-color="#C45231"/></linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#copper)"/>
+  <rect x="25" y="25" width="462" height="462" rx="107" fill="none" stroke="#FFFFFF" stroke-opacity=".28" stroke-width="2"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M102 222V162C102 139 121 120 144 120H368C391 120 410 139 410 162V322C410 345 391 364 368 364H290"/>
+    <path d="M102 276C171 276 226 331 226 400"/>
+    <path d="M102 338C136 338 164 366 164 400"/>
+  </g>
+  <circle cx="102" cy="400" r="14" fill="#FFFFFF"/>
+  <path d="M266 294V176H300V198C312 181 330 175 352 180V216C323 207 302 225 302 253V294Z" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,12 @@
+[
+  {
+    "mode": "dark",
+    "dark": true,
+    "selector": "跟随系统"
+  },
+  {
+    "mode": "light",
+    "dark": false,
+    "selector": "跟随系统"
+  }
+]

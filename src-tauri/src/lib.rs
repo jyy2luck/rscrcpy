@@ -284,6 +284,19 @@ fn open_output_dir(app: tauri::AppHandle, backend: State<'_, Arc<Backend>>) -> R
 }
 
 pub fn run() {
+    let mut context = tauri::generate_context!();
+    context.set_default_window_icon(Some(
+        tauri::image::Image::from_bytes(include_bytes!("../icons/icon.png"))
+            .expect("无法读取 Rscrcpy 图标"),
+    ));
+    #[cfg(windows)]
+    if let Err(error) = unsafe {
+        windows::Win32::UI::Shell::SetCurrentProcessExplicitAppUserModelID(
+            &windows::core::HSTRING::from(&context.config().identifier),
+        )
+    } {
+        eprintln!("无法设置 Windows 应用标识：{error}");
+    }
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .plugin(tauri_plugin_opener::init())
@@ -366,7 +379,7 @@ pub fn run() {
                 }
             }
         })
-        .build(tauri::generate_context!())
+        .build(context)
         .expect("无法启动 Rscrcpy")
         .run(|app, event| {
             if matches!(event, tauri::RunEvent::Exit) {

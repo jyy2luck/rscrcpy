@@ -1,0 +1,966 @@
+[
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 1440,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 12 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 1440,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 9 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 1440,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 1440,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 9 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 1440,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 7 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 375,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 375,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 7 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 375,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 8 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 375,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 7 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "light",
+    "width": 375,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 5 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 1440,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 12 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 1440,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 9 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 1440,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 1440,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 9 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 1440,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 7 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 375,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 375,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 7 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 375,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 8 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 375,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 7 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 1,
+    "theme": "dark",
+    "width": 375,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 5 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 1440,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 17 处；等宽小字标签 4 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 1440,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处；等宽小字标签 4 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 1440,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 1440,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 12 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 1440,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 11 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 375,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 17 处；等宽小字标签 4 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 375,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处；等宽小字标签 4 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 375,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 375,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 12 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "light",
+    "width": 375,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 11 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 1440,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 17 处；等宽小字标签 4 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 1440,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处；等宽小字标签 4 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 1440,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 1440,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 12 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 1440,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 11 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 375,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 17 处；等宽小字标签 4 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 375,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处；等宽小字标签 4 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 375,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 10 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 375,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 12 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 2,
+    "theme": "dark",
+    "width": 375,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 11 处",
+      "标题字体是 Inter（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 1440,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 5 处；等宽小字标签 5 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 1440,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 4 处；等宽小字标签 6 处",
+      "标题里只给一个词换色/斜体 1 处（['已安装应用 5']）",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 1440,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 5 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 1440,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 7 处；等宽小字标签 4 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 1440,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 4 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 375,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 2 处；等宽小字标签 4 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 375,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 2 处；等宽小字标签 5 处",
+      "标题里只给一个词换色/斜体 1 处（['已安装应用 5']）",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 375,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 2 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 375,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 5 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "light",
+    "width": 375,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 2 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 1440,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 5 处；等宽小字标签 5 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 1440,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 4 处；等宽小字标签 6 处",
+      "标题里只给一个词换色/斜体 1 处（['已安装应用 5']）",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 1440,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 5 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 1440,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 7 处；等宽小字标签 4 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 1440,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 4 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 1440,
+      "width": 1440
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 375,
+    "view": "devices",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 2 处；等宽小字标签 4 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 375,
+    "view": "apps",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 2 处；等宽小字标签 5 处",
+      "标题里只给一个词换色/斜体 1 处（['已安装应用 5']）",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 375,
+    "view": "files",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 2 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 375,
+    "view": "terminal",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 5 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  },
+  {
+    "direction": 3,
+    "theme": "dark",
+    "width": 375,
+    "view": "settings",
+    "red": [],
+    "yellow": [
+      "模板装饰：「A · B · C」中点连接 2 处",
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ],
+    "overflow": {
+      "scroll": 375,
+      "width": 375
+    },
+    "tinyControls": []
+  }
+]

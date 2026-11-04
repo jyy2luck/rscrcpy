@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">备选 D · 信号圆环</title>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#F5F6F8"/>
+  <g fill="none" stroke="#DB7143" stroke-width="28" stroke-linecap="round"><path d="M124 328A164 164 0 1 1 328 410"/><path d="M164 300A112 112 0 1 1 300 356"/></g>
+  <path d="M229 302V184H263V206C275 189 293 183 315 188V224C286 215 265 233 265 261V302Z" fill="#DB7143"/>
+  <circle cx="122" cy="398" r="20" fill="#DB7143"/>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Rscrcpy 投屏 · 双屏叠映</title>
+  <desc id="desc">石墨色底上的铜橙显示屏与瓷白设备屏幕，沿用主程序的小写 r。</desc>
+  <defs>
+    <linearGradient id="tile" x1="80" y1="24" x2="440" y2="488" gradientUnits="userSpaceOnUse"><stop stop-color="#353B42"/><stop offset="1" stop-color="#1B2026"/></linearGradient>
+    <linearGradient id="copper" x1="366" y1="105" x2="130" y2="418" gradientUnits="userSpaceOnUse"><stop stop-color="#F59B5D"/><stop offset=".48" stop-color="#E57843"/><stop offset="1" stop-color="#C45231"/></linearGradient>
+    <linearGradient id="porcelain" x1="90" y1="222" x2="232" y2="436" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDEFF2"/></linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#tile)"/>
+  <rect x="25" y="25" width="462" height="462" rx="107" fill="none" stroke="#FFFFFF" stroke-opacity=".16" stroke-width="2"/>
+  <rect x="116" y="104" width="316" height="248" rx="49" fill="url(#copper)"/>
+  <rect x="140" y="128" width="268" height="200" rx="27" fill="#22282F"/>
+  <path d="M284 294V176H318V198C330 181 348 175 370 180V216C341 207 320 225 320 253V294Z" fill="url(#copper)"/>
+  <rect x="74" y="204" width="186" height="238" rx="45" fill="#1B2026"/>
+  <rect x="86" y="216" width="162" height="214" rx="34" fill="url(#porcelain)"/>
+  <rect x="105" y="236" width="124" height="154" rx="17" fill="url(#copper)"/>
+  <rect x="146" y="402" width="42" height="8" rx="4" fill="#7A8189"/>
+</svg>

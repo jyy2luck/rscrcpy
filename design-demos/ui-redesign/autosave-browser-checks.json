@@ -1,0 +1,38 @@
+[
+  {
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "position": "static",
+    "saveButton": false,
+    "error": false,
+    "extra": "--video-codec=h265\n"
+  },
+  {
+    "theme": "light",
+    "width": 780,
+    "overflow": false,
+    "position": "static",
+    "saveButton": false,
+    "error": false,
+    "extra": "--video-codec=h265\n"
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "position": "static",
+    "saveButton": false,
+    "error": false,
+    "extra": "--video-codec=h265\n"
+  },
+  {
+    "theme": "dark",
+    "width": 780,
+    "overflow": false,
+    "position": "static",
+    "saveButton": false,
+    "error": false,
+    "extra": "--video-codec=h265\n"
+  }
+]

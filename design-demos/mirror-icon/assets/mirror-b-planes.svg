@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Rscrcpy 投屏 · 悬浮屏幕</title>
+  <desc id="desc">瓷白底上前后错开的两块横向屏幕，铜橙色前屏保留主程序的小写 r。</desc>
+  <defs>
+    <linearGradient id="tile" x1="100" y1="24" x2="380" y2="488" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDEFF2"/></linearGradient>
+    <linearGradient id="copper" x1="366" y1="105" x2="130" y2="418" gradientUnits="userSpaceOnUse"><stop stop-color="#F59B5D"/><stop offset=".48" stop-color="#E57843"/><stop offset="1" stop-color="#C45231"/></linearGradient>
+    <linearGradient id="back" x1="200" y1="100" x2="420" y2="300" gradientUnits="userSpaceOnUse"><stop stop-color="#FACAA8"/><stop offset="1" stop-color="#EBA37C"/></linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#tile)"/>
+  <rect x="25" y="25" width="462" height="462" rx="107" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="2"/>
+  <rect x="138" y="102" width="302" height="220" rx="47" fill="url(#back)"/>
+  <rect x="151" y="115" width="276" height="194" rx="35" fill="none" stroke="#FFFFFF" stroke-opacity=".45" stroke-width="2"/>
+  <rect x="64" y="180" width="320" height="234" rx="52" fill="#C45231" fill-opacity=".12"/>
+  <rect x="72" y="170" width="312" height="234" rx="49" fill="url(#copper)"/>
+  <path d="M193 348V230H227V252C239 235 257 229 279 234V270C250 261 229 279 229 307V348Z" fill="#FFFFFF"/>
+  <path d="M104 205H344" stroke="#FFFFFF" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
+</svg>

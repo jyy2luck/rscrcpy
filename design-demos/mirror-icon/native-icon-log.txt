@@ -1,0 +1,3 @@
+INFO: Renderer: metal
+DEBUG: Using icon from SCRCPY_ICON_DIR: /Users/jyy/Projects/escrcpy-rebuild/rscrcpy/src-tauri/resources/tools/scrcpy.png
+INFO: Texture: 640x1024

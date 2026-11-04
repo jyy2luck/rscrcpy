@@ -1,0 +1,38 @@
+[
+  {
+    "theme": "light",
+    "width": 1440,
+    "overflow": false,
+    "red": [],
+    "yellow": [
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 1440,
+    "overflow": false,
+    "red": [],
+    "yellow": [
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "theme": "light",
+    "width": 375,
+    "overflow": false,
+    "red": [],
+    "yellow": [
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  },
+  {
+    "theme": "dark",
+    "width": 375,
+    "overflow": false,
+    "red": [],
+    "yellow": [
+      "标题字体是 -apple-system（UI 小字体当 display）"
+    ]
+  }
+]

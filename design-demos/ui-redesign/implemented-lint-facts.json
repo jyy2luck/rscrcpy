@@ -1,0 +1,950 @@
+[
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 16,
+    "radiusZero": 14,
+    "radiusTotal": 17,
+    "monoSmall": 6,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 507,
+      "ui-monospace": 67
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 2060,
+      "93,104,112": 4554,
+      "168,64,31": 476,
+      "255,255,255": 108,
+      "39,112,71": 108,
+      "177,45,51": 112,
+      "146,86,11": 48,
+      "93,105,115": 65
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 574,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "devices",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 13,
+    "radiusZero": 13,
+    "radiusTotal": 15,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 297
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 1645,
+      "93,104,112": 1986,
+      "168,64,31": 132,
+      "255,255,255": 160,
+      "39,112,71": 36,
+      "177,45,51": 52
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 297,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "apps",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 4,
+    "hairlines": 12,
+    "radiusZero": 12,
+    "radiusTotal": 14,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 330
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 1827,
+      "93,104,112": 1980,
+      "168,64,31": 366,
+      "255,255,255": 56,
+      "39,112,71": 36,
+      "93,105,115": 130,
+      "177,45,51": 52
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 330,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "files",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 2,
+    "hairlines": 4,
+    "radiusZero": 2,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 248
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 865,
+      "93,104,112": 2350,
+      "168,64,31": 28,
+      "255,255,255": 56,
+      "39,112,71": 36,
+      "177,45,51": 52
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 248,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "terminal",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 5,
+    "radiusZero": 1,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 234
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 1270,
+      "93,104,112": 1742,
+      "168,64,31": 93,
+      "255,255,255": 140
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 234,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "settings",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 16,
+    "radiusZero": 14,
+    "radiusTotal": 17,
+    "monoSmall": 6,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 507,
+      "ui-monospace": 67
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 2060,
+      "178,190,199": 4554,
+      "240,172,139": 476,
+      "255,255,255": 108,
+      "139,196,160": 108,
+      "241,157,159": 112,
+      "227,186,123": 48,
+      "155,170,181": 65
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 574,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "devices",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 13,
+    "radiusZero": 13,
+    "radiusTotal": 15,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 297
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 1645,
+      "178,190,199": 1986,
+      "240,172,139": 132,
+      "255,255,255": 160,
+      "139,196,160": 36,
+      "241,157,159": 52
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 297,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "apps",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 4,
+    "hairlines": 12,
+    "radiusZero": 12,
+    "radiusTotal": 14,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 330
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 1827,
+      "178,190,199": 1980,
+      "240,172,139": 366,
+      "255,255,255": 56,
+      "139,196,160": 36,
+      "155,170,181": 130,
+      "241,157,159": 52
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 330,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "files",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 2,
+    "hairlines": 4,
+    "radiusZero": 2,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 248
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 865,
+      "178,190,199": 2350,
+      "240,172,139": 28,
+      "255,255,255": 56,
+      "139,196,160": 36,
+      "241,157,159": 52
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 248,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "terminal",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 5,
+    "radiusZero": 1,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 234
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 1270,
+      "178,190,199": 1742,
+      "240,172,139": 93,
+      "255,255,255": 140
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 234,
+    "bodyPx": 14,
+    "width": 1440,
+    "overflow": false,
+    "errors": [],
+    "tab": "settings",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 15,
+    "radiusZero": 13,
+    "radiusTotal": 16,
+    "monoSmall": 6,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 495,
+      "ui-monospace": 67
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 2046,
+      "168,64,31": 476,
+      "93,104,112": 4410,
+      "255,255,255": 108,
+      "39,112,71": 108,
+      "177,45,51": 112,
+      "146,86,11": 48,
+      "93,105,115": 65
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 562,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "devices",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 7,
+    "radiusZero": 13,
+    "radiusTotal": 15,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 285
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 1631,
+      "93,104,112": 1842,
+      "168,64,31": 132,
+      "255,255,255": 160,
+      "39,112,71": 36,
+      "177,45,51": 52
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 285,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "apps",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 4,
+    "hairlines": 9,
+    "radiusZero": 12,
+    "radiusTotal": 14,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 318
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 1813,
+      "93,104,112": 1836,
+      "168,64,31": 366,
+      "255,255,255": 56,
+      "39,112,71": 36,
+      "93,105,115": 130,
+      "177,45,51": 52
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 318,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "files",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 2,
+    "hairlines": 4,
+    "radiusZero": 2,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 236
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 851,
+      "93,104,112": 2206,
+      "168,64,31": 28,
+      "255,255,255": 56,
+      "39,112,71": 36,
+      "177,45,51": 52
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 236,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "terminal",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 5,
+    "radiusZero": 1,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 222
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "32,39,43": 1256,
+      "93,104,112": 1598,
+      "168,64,31": 93,
+      "255,255,255": 140
+    },
+    "bg": [
+      246,
+      247,
+      248,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 222,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "settings",
+    "mode": "light"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 15,
+    "radiusZero": 13,
+    "radiusTotal": 16,
+    "monoSmall": 6,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 495,
+      "ui-monospace": 67
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 2046,
+      "240,172,139": 476,
+      "178,190,199": 4410,
+      "255,255,255": 108,
+      "139,196,160": 108,
+      "241,157,159": 112,
+      "227,186,123": 48,
+      "155,170,181": 65
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 562,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "devices",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 7,
+    "radiusZero": 13,
+    "radiusTotal": 15,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 285
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 1631,
+      "178,190,199": 1842,
+      "240,172,139": 132,
+      "255,255,255": 160,
+      "139,196,160": 36,
+      "241,157,159": 52
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 285,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "apps",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 4,
+    "hairlines": 9,
+    "radiusZero": 12,
+    "radiusTotal": 14,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 318
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 1813,
+      "178,190,199": 1836,
+      "240,172,139": 366,
+      "255,255,255": 56,
+      "139,196,160": 36,
+      "155,170,181": 130,
+      "241,157,159": 52
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 318,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "files",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 1,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 2,
+    "hairlines": 4,
+    "radiusZero": 2,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 236
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 851,
+      "178,190,199": 2206,
+      "240,172,139": 28,
+      "255,255,255": 56,
+      "139,196,160": 36,
+      "241,157,159": 52
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 236,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "terminal",
+    "mode": "dark"
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 3,
+    "hairlines": 5,
+    "radiusZero": 1,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "-apple-system": 222
+    },
+    "display": "-apple-system",
+    "body": "-apple-system",
+    "headlineSerif": false,
+    "textColors": {
+      "233,238,241": 1256,
+      "178,190,199": 1598,
+      "240,172,139": 93,
+      "255,255,255": 140
+    },
+    "bg": [
+      23,
+      30,
+      35,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [
+      "/src-tauri/icons/icon.png"
+    ],
+    "textTotal": 222,
+    "bodyPx": 14,
+    "width": 780,
+    "overflow": false,
+    "errors": [],
+    "tab": "settings",
+    "mode": "dark"
+  }
+]

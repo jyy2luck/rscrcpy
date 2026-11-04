@@ -852,6 +852,58 @@ fn rejects_failed_screenshots_and_zero_exit_code_connection_errors() {
 
 #[cfg(unix)]
 #[test]
+fn projection_icon_is_branded_with_bundled_and_custom_scrcpy() {
+    for custom in [false, true] {
+        let fixture = Fixture::new();
+        fixture.tool("adb", "exit 0");
+        fixture.tool(
+            "scrcpy",
+            "printf 'ICON_DIR=%s\\nSERVER=%s\\n' \"$SCRCPY_ICON_DIR\" \"$SCRCPY_SERVER_PATH\"\nexit 1",
+        );
+        let mut settings = fixture.backend.settings().unwrap();
+        settings
+            .environment
+            .insert("SCRCPY_SERVER_PATH".into(), "custom-server".into());
+        if custom {
+            let directory = fixture.root.join("custom tools");
+            fs::create_dir(&directory).unwrap();
+            let tool = directory.join("scrcpy");
+            fs::rename(fixture.backend.tools_dir.join("scrcpy"), &tool).unwrap();
+            settings.scrcpy_path = display_path(tool);
+        }
+        fixture.backend.save_settings(settings).unwrap();
+        let icon = format!("ICON_DIR={}", fixture.backend.tools_dir.display());
+        let server = if custom {
+            "SERVER=custom-server".to_owned()
+        } else {
+            format!(
+                "SERVER={}",
+                fixture.backend.tools_dir.join("scrcpy-server").display()
+            )
+        };
+        fixture.backend.start_mirror("ABC").unwrap();
+        let deadline = Instant::now() + Duration::from_secs(8);
+        loop {
+            let sessions = fixture.backend.sessions().unwrap();
+            let logs = &sessions[0].logs;
+            if logs.iter().any(|line| line == &icon) && logs.iter().any(|line| line == &server) {
+                break;
+            }
+            assert!(Instant::now() < deadline, "{logs:?}");
+            thread::sleep(Duration::from_millis(20));
+        }
+        let recording = fixture
+            .backend
+            .start_recording(recording_request("ABC"))
+            .unwrap();
+        let result = wait_recording(&fixture.backend, &recording.id, "error");
+        assert!(result.logs.iter().any(|line| line == &icon), "{result:?}");
+        assert!(result.logs.iter().any(|line| line == &server), "{result:?}");
+    }
+}
+
+#[cfg(unix)]
+#[test]
 fn owns_and_stops_mirror_processes() {
     let fixture = Fixture::new();
     fixture.tool("adb", "exit 0");
