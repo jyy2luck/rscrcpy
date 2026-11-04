@@ -1,0 +1,207 @@
+[
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 0,
+    "hairlines": 8,
+    "radiusZero": 4,
+    "radiusTotal": 10,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "Avenir Next": 506
+    },
+    "display": "Avenir Next",
+    "body": "Avenir Next",
+    "headlineSerif": false,
+    "textColors": {
+      "32,41,47": 1214,
+      "82,97,107": 3659,
+      "66,83,94": 1204,
+      "37,51,74": 441,
+      "57,79,93": 663
+    },
+    "bg": [
+      243,
+      245,
+      247,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [],
+    "textTotal": 506,
+    "bodyPx": 15,
+    "path": "index.html",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 0,
+    "hairlines": 4,
+    "radiusZero": 2,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "Avenir Next": 280
+    },
+    "display": "Avenir Next",
+    "body": "Avenir Next",
+    "headlineSerif": false,
+    "textColors": {
+      "32,41,47": 1066,
+      "82,97,107": 1638,
+      "66,83,94": 1238,
+      "37,51,74": 147
+    },
+    "bg": [
+      243,
+      245,
+      247,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [],
+    "textTotal": 280,
+    "bodyPx": 15,
+    "path": "dir-1.html",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 0,
+    "hairlines": 4,
+    "radiusZero": 2,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "Avenir Next": 262
+    },
+    "display": "Avenir Next",
+    "body": "Avenir Next",
+    "headlineSerif": false,
+    "textColors": {
+      "32,41,47": 1118,
+      "82,97,107": 1518,
+      "66,83,94": 1062,
+      "37,51,74": 147
+    },
+    "bg": [
+      243,
+      245,
+      247,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [],
+    "textTotal": 262,
+    "bodyPx": 15,
+    "path": "dir-2.html",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 0,
+    "hairlines": 4,
+    "radiusZero": 2,
+    "radiusTotal": 4,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "Avenir Next": 271
+    },
+    "display": "Avenir Next",
+    "body": "Avenir Next",
+    "headlineSerif": false,
+    "textColors": {
+      "32,41,47": 1144,
+      "82,97,107": 1518,
+      "66,83,94": 1174,
+      "37,51,74": 147
+    },
+    "bg": [
+      243,
+      245,
+      247,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [],
+    "textTotal": 271,
+    "bodyPx": 15,
+    "path": "dir-3.html",
+    "errors": [],
+    "overflow": false
+  },
+  {
+    "small": [],
+    "lowContrast": [],
+    "eyebrows": [],
+    "dots": 0,
+    "emDashLabels": 0,
+    "arrows": 0,
+    "numbered": [],
+    "accentWord": [],
+    "cardKit": 0,
+    "hairlines": 2,
+    "radiusZero": 1,
+    "radiusTotal": 7,
+    "monoSmall": 0,
+    "broken": [],
+    "fonts": {
+      "Avenir Next": 326
+    },
+    "display": "Avenir Next",
+    "body": "Avenir Next",
+    "headlineSerif": false,
+    "textColors": {
+      "32,41,47": 1278,
+      "82,97,107": 1374,
+      "66,83,94": 2282
+    },
+    "bg": [
+      243,
+      245,
+      247,
+      1
+    ],
+    "bodySmall": [],
+    "relImgs": [],
+    "textTotal": 326,
+    "bodyPx": 15,
+    "path": "thumbs.html",
+    "errors": [],
+    "overflow": false
+  }
+]

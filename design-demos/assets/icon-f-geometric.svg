@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Rscrcpy · 几何折射</title>
+  <desc id="desc">白底上炭灰竖笔与铜橙半圆共同构成小写 r，半圆同时作为投屏广播弧。</desc>
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="#F8F9FA"/>
+  <path d="M160 252A114 114 0 0 1 388 252H324A50 50 0 0 0 224 252Z" fill="#E66B3D"/>
+  <path d="M140 138H212V394H140Z" fill="#20272B"/>
+  <path d="M294 252A20 20 0 1 1 254 252A20 20 0 1 1 294 252Z" fill="#E66B3D"/>
+</svg>

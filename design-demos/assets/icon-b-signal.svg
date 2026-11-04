@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Rscrcpy · 信号字母</title>
+  <desc id="desc">深炭底上的铜橙大写 R，左下竖笔由投屏广播弧线接续。</desc>
+  <defs>
+    <linearGradient id="tile" x1="100" y1="24" x2="410" y2="490" gradientUnits="userSpaceOnUse"><stop stop-color="#30373A"/><stop offset="1" stop-color="#191F23"/></linearGradient>
+    <linearGradient id="signal" x1="200" y1="116" x2="330" y2="396" gradientUnits="userSpaceOnUse"><stop stop-color="#FFA168"/><stop offset="1" stop-color="#F06C3E"/></linearGradient>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#tile)"/>
+  <rect x="25" y="25" width="462" height="462" rx="107" fill="none" stroke="#FFFFFF" stroke-opacity=".08" stroke-width="2"/>
+  <g fill="url(#signal)">
+    <path fill-rule="evenodd" d="M132 116H280C351 116 388 153 388 212C388 256 363 285 326 298L400 396H312L240 302H204V274H132ZM204 180V240H274C301 240 316 231 316 210C316 190 301 180 274 180Z"/>
+    <path d="M132 308A88 88 0 0 1 220 396" fill="none" stroke="url(#signal)" stroke-width="26" stroke-linecap="round"/>
+    <path d="M132 356A40 40 0 0 1 172 396" fill="none" stroke="url(#signal)" stroke-width="26" stroke-linecap="round"/>
+    <circle cx="132" cy="396" r="14"/>
+  </g>
+</svg>

@@ -122,4 +122,4 @@ Rscrcpy 沿用重构版早期的应用标识 `io.github.escrcpy-rebuild.desktop`
 
 尚未迁移反向供网、摄像头投屏／录制、纯音频录制、托盘、自动更新、全局快捷键和窗口编排。内嵌投屏、AI、自动化所需部分源码未在参考仓库中提供，需单独实现；本轮不代表原版全功能对齐。
 
-沿用原仓库 Apache-2.0 许可。原图标和工具来自 Escrcpy；重新分发还需保留 adb、scrcpy、SDL、FFmpeg 等依赖要求的许可声明。当前生成本地应用，尚未配置分发签名与公证。
+沿用原仓库 Apache-2.0 许可。产品图标采用 Rscrcpy「铜铸投屏」设计，以 r 表达 Rust 重构，投屏构成参考 Escrcpy；可编辑源文件为 `src-tauri/icons/icon.svg`。工具来自 Escrcpy；重新分发还需保留 adb、scrcpy、SDL、FFmpeg 等依赖要求的许可声明。当前生成本地应用，尚未配置分发签名与公证。

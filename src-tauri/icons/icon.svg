@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">Rscrcpy · 铜铸投屏</title>
+  <desc id="desc">瓷白底上的铜橙投屏符号，以小写 r 表达 Rust 与 Rscrcpy。</desc>
+  <defs>
+    <linearGradient id="tile" x1="100" y1="24" x2="380" y2="488" gradientUnits="userSpaceOnUse"><stop stop-color="#FFFFFF"/><stop offset="1" stop-color="#EDEFF2"/></linearGradient>
+    <linearGradient id="copper" x1="366" y1="105" x2="130" y2="418" gradientUnits="userSpaceOnUse"><stop stop-color="#F59B5D"/><stop offset=".48" stop-color="#E57843"/><stop offset="1" stop-color="#C45231"/></linearGradient>
+    <filter id="shadow" x="-25%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#713924" flood-opacity=".16"/></filter>
+  </defs>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#tile)"/>
+  <rect x="25" y="25" width="462" height="462" rx="107" fill="none" stroke="#FFFFFF" stroke-opacity=".8" stroke-width="2"/>
+  <g filter="url(#shadow)">
+    <path d="M174 98H338C391 98 424 131 424 184V330C424 385 392 416 338 416H278C269 416 262 409 262 400C262 308 188 234 98 234C92 234 88 230 88 224V184C88 131 121 98 174 98Z" fill="url(#copper)"/>
+    <g fill="none" stroke="url(#copper)" stroke-width="26" stroke-linecap="round"><path d="M104 284C168 284 220 336 220 400"/><path d="M104 342C136 342 162 368 162 400"/></g>
+    <circle cx="104" cy="400" r="14" fill="url(#copper)"/>
+    <path d="M284 294V176H318V198C330 181 348 175 370 180V216C341 207 320 225 320 253V294Z" fill="#FFFFFF"/>
+  </g>
+</svg>
