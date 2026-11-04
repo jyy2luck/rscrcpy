@@ -1,10 +1,10 @@
-import { reactive } from "vue";
+import { h, reactive } from "vue";
 import { Channel } from "@tauri-apps/api/core";
-import { emitTo } from "@tauri-apps/api/event";
+import { emit, emitTo } from "@tauri-apps/api/event";
 import { call, isTauri } from "./api";
 import { ElMessage, ElMessageBox } from "element-plus";
 
-export const workspace = reactive({ runtime: null, devices: [], sessions: [], recordings: [], recordingDialog: { visible: false, serial: "" }, tasks: [], tab: "devices", serial: "", ready: false, error: "" });
+export const workspace = reactive({ runtime: null, devices: [], sessions: [], recordings: [], recordingBusy: {}, tasks: [], tab: "devices", serial: "", ready: false, error: "" });
 export const controlSerial = new URLSearchParams(location.search).get("control");
 export const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -42,8 +42,8 @@ export async function refresh() {
     if (!controlSerial) for (const recording of workspace.recordings) {
       if (["completed", "error"].includes(recording.status) && !reportedRecordings.has(recording.id)) {
         reportedRecordings.add(recording.id);
-        if (recording.status === "completed") ElMessage.success({ message: `录屏已保存：${recording.path}`, duration: 8000 });
-        else ElMessage.error({ message: recording.error || "录屏失败，请查看录屏日志。", duration: 10000 });
+        if (recording.status === "completed") ElMessage.success({ message: h("button", { class: "recording-saved", onClick: () => run(() => call("open_recording", { id: recording.id, reveal: true })) }, `录屏已保存：${recording.path}（点击定位文件）`), duration: 8000, showClose: true });
+        else ElMessage.error({ message: recording.error || "录屏失败，请在设备的「更多 → 投屏／录屏日志」查看原因。", duration: 10000 });
       }
     }
     const online = new Set(workspace.devices.filter(d => d.status === "device").map(d => d.serial));
@@ -70,17 +70,39 @@ export async function startMirror(serial) {
 
 export const activeRecording = serial => workspace.recordings.find(r => r.serial === serial && ["starting", "recording", "stopping"].includes(r.status));
 
+export function updateRecording(recording) {
+  const index = workspace.recordings.findIndex(r => r.id === recording.id);
+  if (index < 0) workspace.recordings.unshift(recording); else workspace.recordings[index] = recording;
+}
+
 export async function toggleRecording(serial) {
+  if (workspace.recordingBusy[serial]) return;
   const recording = activeRecording(serial);
-  if (recording) {
-    await call("stop_recording", { id: recording.id });
-    await refresh();
-  } else if (controlSerial) {
-    await emitTo("main", "open-recording", { serial });
-    await call("focus_main");
-  } else {
-    workspace.recordingDialog.serial = serial;
-    workspace.recordingDialog.visible = true;
+  if (recording?.status === "stopping") return;
+  workspace.recordingBusy[serial] = true;
+  try {
+    let updated;
+    if (recording) {
+      await call("stop_recording", { id: recording.id });
+      updated = { ...recording, status: "stopping" };
+    } else {
+      const settings = await call("get_settings", { serial, app: null });
+      const options = settings.scrcpyOptions || {};
+      updated = await call("start_recording", { request: {
+        serial,
+        format: options["--record-format"] || "mp4",
+        audio: settings.audio,
+        orientation: Number(options["--record-orientation"] || 0),
+        timeLimit: Number(options["--time-limit"] || 0),
+        videoPlayback: !options["--no-video-playback"],
+        audioPlayback: !options["--no-audio-playback"],
+      } });
+    }
+    updateRecording(updated);
+    await emit("recording-update", updated);
+    if (!recording && !controlSerial && workspace.runtime?.settings.floatControl) await call("open_control", { serial });
+  } finally {
+    delete workspace.recordingBusy[serial];
   }
 }
 

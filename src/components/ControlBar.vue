@@ -39,6 +39,6 @@ function drop(target) {
 
 <template>
   <div class="control-bar" :class="{ floating }" aria-label="设备控制栏">
-    <el-button v-for="id in order" :key="id" size="small" :type="id === 'reboot' || id === 'record' && activeRecording(serial) ? 'danger' : 'default'" :disabled="(disabled && !(id === 'record' && activeRecording(serial))) || !!busy || id === 'record' && activeRecording(serial)?.status === 'stopping'" :loading="busy === id" :draggable="!floating" :title="floating ? actions[id] : `${actions[id]} · 可拖拽排序`" @dragstart="dragged = id" @dragover.prevent @drop.prevent="drop(id)" @click="trigger(id)">{{ id === 'record' && activeRecording(serial) ? activeRecording(serial).status === 'stopping' ? '正在保存…' : '停止录屏' : actions[id] }}</el-button>
+    <el-button v-for="id in order" :key="id" size="small" :type="id === 'reboot' || id === 'record' && activeRecording(serial) ? 'danger' : 'default'" :disabled="(disabled && !(id === 'record' && activeRecording(serial))) || !!busy || id === 'record' && (!!workspace.recordingBusy[serial] || activeRecording(serial)?.status === 'stopping')" :loading="busy === id || id === 'record' && !!workspace.recordingBusy[serial]" :draggable="!floating" :title="floating ? actions[id] : `${actions[id]} · 可拖拽排序`" @dragstart="dragged = id" @dragover.prevent @drop.prevent="drop(id)" @click="trigger(id)">{{ id === 'record' && activeRecording(serial) ? activeRecording(serial).status === 'stopping' ? '正在保存…' : '停止录屏' : actions[id] }}</el-button>
   </div>
 </template>

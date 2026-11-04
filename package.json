@@ -11,7 +11,7 @@
     "build:windows": "tauri build --target x86_64-pc-windows-msvc --bundles nsis",
     "build:web": "vite build",
     "prepare:tools": "node scripts/prepare-tools.mjs",
-    "check": "node scripts/prepare-tools.mjs --self-test && pnpm prepare:tools && cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo test --manifest-path src-tauri/Cargo.toml && vite build",
+    "check": "node scripts/prepare-tools.mjs --self-test && node --experimental-vm-modules scripts/check-recording.mjs && pnpm prepare:tools && cargo fmt --manifest-path src-tauri/Cargo.toml --check && cargo test --manifest-path src-tauri/Cargo.toml && vite build",
     "tauri": "tauri"
   },
   "dependencies": {

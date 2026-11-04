@@ -24,7 +24,7 @@
 
 | 功能 | 需要补齐的完整流程 | 原版参考 |
 | --- | --- | --- |
-| 录制 | 屏幕录制已实现 MP4／MKV、声音、方向、时限、回放设置、自动命名、状态／日志、正常停止和退出保存、打开／定位文件、复制路径；仍需摄像头／纯音频录制和系统文件剪贴板 | `desktop/src/hooks/use-record-action/`、`models/preference/record/`、`desktop/electron/middleware/scrcpy/` |
+| 录制 | 屏幕录制已实现 MP4／MKV、声音、方向、时限、回放设置、自动命名、一键开始／停止（不弹窗、不切页）、偏好设置统一配置、状态／日志、正常停止和退出保存、保存提示及文件定位；仍需摄像头／纯音频录制和系统文件剪贴板 | `desktop/src/hooks/use-record-action/`、`models/preference/record/`、`desktop/electron/middleware/scrcpy/` |
 | 摄像头投屏 | 前后／外接摄像头、尺寸、比例、帧率、补光、缩放与设备能力枚举 | `desktop/src/hooks/use-camera-action/`、`models/preference/camera/` |
 | 原版 OTG 快捷模式 | 原版实际是无视频／无音频的 scrcpy UHID 键鼠模式，需要专用操作入口与生命周期管理 | `desktop/src/hooks/use-otg-action/` |
 | 反向供网 | gnirehtet 启停、多设备追加、选项与修复流程 | `desktop/src/hooks/use-gnirehtet-action/`、`desktop/electron/middleware/gnirehtet/` |
