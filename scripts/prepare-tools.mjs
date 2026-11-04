@@ -56,7 +56,7 @@ if (process.argv.includes("--self-test")) {
   await mkdir(destination, { recursive: true });
   for (const file of files)
     await cp(join(source, file), join(destination, file));
-  for (const file of ["scrcpy-server", "scrcpy.png"]) {
+  for (const file of ["scrcpy-server", "scrcpy.png", "disconnected.png"]) {
     await cp(join(extra, "common/scrcpy", file), join(destination, file));
   }
   console.log(`已准备 ${platform} 的 adb / scrcpy 工具。`);

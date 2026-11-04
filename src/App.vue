@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
-import { Monitor, Connection, FolderOpened, Setting, Refresh, Document, Menu } from "@element-plus/icons-vue";
+import { Monitor, Connection, FolderOpened, Setting, Refresh, Document, Menu, VideoCamera } from "@element-plus/icons-vue";
 import { listen } from "@tauri-apps/api/event";
 import logo from "../src-tauri/icons/icon.png";
 import { call, isTauri } from "./lib/api";
@@ -12,11 +12,12 @@ import FileBrowser from "./components/FileBrowser.vue";
 import TerminalPanel from "./components/TerminalPanel.vue";
 import SettingsPanel from "./components/SettingsPanel.vue";
 import TaskList from "./components/TaskList.vue";
-const tabs = [ ["devices", "设备管理", Monitor], ["apps", "应用与安装", Menu], ["files", "文件管理", FolderOpened], ["terminal", "终端", Document], ["settings", "偏好设置", Setting] ];
+import RecordingPanel from "./components/RecordingPanel.vue";
+const tabs = [ ["devices", "设备管理", Monitor], ["recordings", "录屏", VideoCamera], ["apps", "应用与安装", Menu], ["files", "文件管理", FolderOpened], ["terminal", "终端", Document], ["settings", "偏好设置", Setting] ];
 const title = computed(() => tabs.find(t => t[0] === workspace.tab)?.[1] || "设备管理");
 const online = computed(() => workspace.devices.filter(d => d.status === "device"));
 const active = computed(() => workspace.sessions.filter(s => ["starting", "running"].includes(s.status)));
-const needsDevice = computed(() => ["apps", "files", "terminal"].includes(workspace.tab));
+const needsDevice = computed(() => ["recordings", "apps", "files", "terminal"].includes(workspace.tab));
 const visited = ref(new Set(["devices"]));
 watch(() => workspace.tab, tab => visited.value.add(tab));
 let interval; const unlisteners = [];
@@ -28,6 +29,7 @@ onMounted(async () => {
     if (!controlSerial) {
       unlisteners.push(await listen("open-tool", event => { workspace.serial = event.payload.serial; workspace.tab = event.payload.tab; }));
       unlisteners.push(await listen("transfer-update", event => updateTransfer(event.payload)));
+      unlisteners.push(await listen("open-recording", event => { workspace.recordingDialog.serial = event.payload.serial; workspace.recordingDialog.visible = true; }));
       if (workspace.runtime.settings.autoConnect) {
         const history = workspace.devices.filter(d => d.connection === "wireless" && d.status === "offline");
         await batch(history, async d => {
@@ -61,6 +63,7 @@ onUnmounted(() => { clearInterval(interval); unlisteners.forEach(stop => stop())
       <div v-if="workspace.ready && visited.has('terminal')" v-show="workspace.tab === 'terminal'"><TerminalPanel/></div>
       <SettingsPanel v-show="workspace.tab === 'settings'"/>
       <section v-if="active.length && workspace.tab !== 'settings'" class="session-strip"><span>运行中</span><div v-for="s in active" :key="s.id || s.serial"><span :title="s.id || s.serial">{{ s.id || s.serial }}</span><el-button size="small" text type="danger" @click="run(async () => { await call('stop_mirror', { serial: s.id || s.serial }); await refresh(); })">停止</el-button></div></section>
+      <RecordingPanel/>
       <TaskList/>
       <footer class="page-footer"><span><span class="status-dot" :class="{ healthy: workspace.ready && !workspace.error }"/>每 3 秒更新设备与投屏状态</span><button :disabled="!workspace.ready" @click="run(() => call('open_output_dir'))"><el-icon><FolderOpened/></el-icon>打开保存目录</button></footer>
     </main>

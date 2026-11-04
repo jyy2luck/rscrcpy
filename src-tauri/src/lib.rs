@@ -2,8 +2,8 @@ mod backend;
 
 use backend::{
     AndroidApp, Backend, Bootstrap, Device, DeviceDetails, DiscoveryService, FileEntry,
-    FileRequest, LaunchRequest, Profile, SessionInfo, Settings, TerminalEvent, TransferEvent,
-    TransferRequest,
+    FileRequest, LaunchRequest, Profile, RecordingInfo, RecordingRequest, SessionInfo, Settings,
+    TerminalEvent, TransferEvent, TransferRequest,
 };
 use std::sync::Arc;
 use tauri::ipc::Channel;
@@ -44,6 +44,45 @@ blocking_command!(import_config(path: String) -> Bootstrap, b, b.import_config(&
 blocking_command!(write_terminal(id: String, data: String) -> (), b, b.write_terminal(&id, &data));
 blocking_command!(resize_terminal(id: String, columns: u16, rows: u16) -> (), b, b.resize_terminal(&id, columns, rows));
 blocking_command!(close_terminal(id: String) -> (), b, b.close_terminal(&id));
+blocking_command!(start_recording(request: RecordingRequest) -> RecordingInfo, b, b.start_recording(request));
+blocking_command!(stop_recording(id: String) -> (), b, b.stop_recording(&id));
+
+#[tauri::command]
+fn list_recordings(backend: State<'_, Arc<Backend>>) -> Result<Vec<RecordingInfo>, String> {
+    backend.list_recordings()
+}
+
+#[tauri::command]
+fn open_recording(
+    app: tauri::AppHandle,
+    backend: State<'_, Arc<Backend>>,
+    id: String,
+    reveal: bool,
+) -> Result<(), String> {
+    let path = backend.recording_path(&id)?;
+    if reveal {
+        app.opener()
+            .reveal_item_in_dir(path)
+            .map_err(|e| e.to_string())
+    } else {
+        app.opener()
+            .open_path(path.to_string_lossy().into_owned(), None::<&str>)
+            .map_err(|e| e.to_string())
+    }
+}
+
+#[tauri::command]
+fn copy_recording_path(
+    app: tauri::AppHandle,
+    backend: State<'_, Arc<Backend>>,
+    id: String,
+) -> Result<(), String> {
+    use tauri_plugin_clipboard_manager::ClipboardExt;
+    let path = backend.recording_path(&id)?;
+    app.clipboard()
+        .write_text(path.to_string_lossy())
+        .map_err(|e| e.to_string())
+}
 
 #[tauri::command]
 fn start_transfer(
@@ -276,6 +315,11 @@ pub fn run() {
             start_mirror,
             stop_mirror,
             list_sessions,
+            start_recording,
+            stop_recording,
+            list_recordings,
+            open_recording,
+            copy_recording_path,
             screenshot,
             open_output_dir,
             device_details,

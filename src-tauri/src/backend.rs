@@ -21,10 +21,12 @@ type Result<T> = std::result::Result<T, String>;
 mod config;
 mod devices;
 mod files;
+mod recording;
 mod terminal;
 pub use config::{Configuration, Profile};
 pub use devices::{AndroidApp, DeviceDetails, DiscoveryService, LaunchRequest};
 pub use files::{FileEntry, FileRequest, TransferEvent, TransferRequest};
+pub use recording::{RecordingInfo, RecordingRequest};
 pub use terminal::TerminalEvent;
 
 #[derive(Clone, Debug, Default, Deserialize, Serialize)]
@@ -96,6 +98,9 @@ pub struct SessionInfo {
 struct ProcessLog {
     lines: VecDeque<String>,
     ready: bool,
+    recording_started: bool,
+    recording_complete: bool,
+    recording_failed: bool,
 }
 
 struct Session {
@@ -110,6 +115,7 @@ pub struct Backend {
     tools_dir: PathBuf,
     config: Mutex<Configuration>,
     sessions: Mutex<HashMap<String, Session>>,
+    recordings: Mutex<HashMap<String, recording::RecordingSession>>,
     terminals: Mutex<HashMap<String, terminal::TerminalSession>>,
     transfers: Mutex<HashMap<String, Arc<AtomicBool>>>,
     next_id: AtomicU64,
@@ -147,6 +153,7 @@ impl Backend {
             tools_dir,
             config: Mutex::new(config),
             sessions: Mutex::new(HashMap::new()),
+            recordings: Mutex::new(HashMap::new()),
             terminals: Mutex::new(HashMap::new()),
             transfers: Mutex::new(HashMap::new()),
             next_id: AtomicU64::new(1),
@@ -260,6 +267,7 @@ impl Backend {
         if !serial.contains(':') && !serial.starts_with("adb-") {
             return Err("USB 设备请直接拔出连接线。".into());
         }
+        self.finish_recordings(Some(serial));
         for session in self.sessions()?.iter().filter(|s| s.serial == serial) {
             self.stop_mirror(&session.id)?;
         }
@@ -427,6 +435,7 @@ impl Backend {
     }
 
     pub fn shutdown(&self) {
+        self.finish_recordings(None);
         if let Ok(transfers) = self.transfers.lock() {
             for cancel in transfers.values() {
                 cancel.store(true, Ordering::Relaxed);
@@ -682,13 +691,19 @@ fn run_output(command: &mut Command, timeout: Duration) -> Result<Vec<u8>> {
     Ok(stdout)
 }
 
-fn read_log(stream: impl Read + Send + 'static, log: Arc<Mutex<ProcessLog>>) {
+fn read_log(
+    stream: impl Read + Send + 'static,
+    log: Arc<Mutex<ProcessLog>>,
+) -> thread::JoinHandle<()> {
     thread::spawn(move || {
         for line in BufReader::new(stream).lines() {
             let Ok(line) = line else {
                 break;
             };
             if let Ok(mut log) = log.lock() {
+                log.recording_started |= line.contains("Recording started to ");
+                log.recording_complete |= line.contains("Recording complete to ");
+                log.recording_failed |= line.contains("Recording failed to ");
                 // Client stdout is buffered when piped; the server device line arrives promptly.
                 log.ready |= line.contains("Renderer:")
                     || line.contains("Texture:")
@@ -699,7 +714,7 @@ fn read_log(stream: impl Read + Send + 'static, log: Arc<Mutex<ProcessLog>>) {
                 }
             }
         }
-    });
+    })
 }
 
 fn terminate(child: &mut Child) -> Result<()> {

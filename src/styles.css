@@ -790,3 +790,11 @@ h1 {
 .session-strip { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px; font-size: 11px; color: #66758a; align-items: center; }
 .session-strip > div { display: flex; align-items: center; gap: 4px; background: #eaf0fa; border-radius: 6px; padding: 2px 8px; }
 .session-strip > div > span { max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+
+.recording-panel { margin-top: 20px; }
+.recording-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid #edf1f6; padding: 18px 0; }
+.recording-info { display: grid; gap: 8px; min-width: 0; flex: 1 1 300px; font-size: 12px; }
+.recording-info strong { display: flex; align-items: center; gap: 8px; }
+.recording-path, .recording-info .error-text { overflow-wrap: anywhere; white-space: pre-wrap; }
+.recording-options { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.recording-options .el-form-item { flex: 1 1 180px; }

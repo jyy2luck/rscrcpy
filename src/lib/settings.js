@@ -1,4 +1,11 @@
 export const settingsGroups = [
+  { title: "录屏", fields: [
+    ["--record-format", "视频格式", "select", ["mp4", "mkv"]],
+    ["--record-orientation", "录制方向", "select", ["0", "90", "180", "270"]],
+    ["--time-limit", "最长时长（秒，0 为不限）", "number", 0, 86400],
+    ["--no-video-playback", "录制时不显示投屏画面", "switch"],
+    ["--no-audio-playback", "录制时不播放声音", "switch"],
+  ]},
   { title: "画面", fields: [
     ["maxSize", "最大尺寸", "number", 0, 8192], ["maxFps", "帧率上限", "number", 0, 240], ["bitrateMbps", "视频码率 (Mbps)", "number", 1, 100],
     ["--video-codec", "视频编码", "select", ["h264", "h265", "av1"]], ["--video-encoder", "视频编码器", "text"],

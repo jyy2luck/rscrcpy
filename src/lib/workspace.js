@@ -4,7 +4,7 @@ import { emitTo } from "@tauri-apps/api/event";
 import { call, isTauri } from "./api";
 import { ElMessage, ElMessageBox } from "element-plus";
 
-export const workspace = reactive({ runtime: null, devices: [], sessions: [], tasks: [], tab: "devices", serial: "", ready: false, error: "" });
+export const workspace = reactive({ runtime: null, devices: [], sessions: [], recordings: [], recordingDialog: { visible: false, serial: "" }, tasks: [], tab: "devices", serial: "", ready: false, error: "" });
 export const controlSerial = new URLSearchParams(location.search).get("control");
 export const clone = (value) => JSON.parse(JSON.stringify(value));
 
@@ -26,16 +26,24 @@ export function openTool(tab, serial = workspace.serial) {
 let refreshing = false;
 let previousOnline = new Set();
 const reportedErrors = new Set();
+const reportedRecordings = new Set();
 export async function refresh() {
   if (refreshing || !isTauri()) return;
   refreshing = true;
   try {
-    [workspace.devices, workspace.sessions] = await Promise.all([call("list_devices"), call("list_sessions")]);
+    [workspace.devices, workspace.sessions, workspace.recordings] = await Promise.all([call("list_devices"), call("list_sessions"), call("list_recordings")]);
     workspace.error = "";
     if (!controlSerial) for (const session of workspace.sessions) {
       if (session.status === "error" && !reportedErrors.has(session.pid)) {
         reportedErrors.add(session.pid);
         ElMessage.error({ message: `投屏失败（${session.id || session.serial}）：${session.logs.slice(-5).join("\n")}`, duration: 10000 });
+      }
+    }
+    if (!controlSerial) for (const recording of workspace.recordings) {
+      if (["completed", "error"].includes(recording.status) && !reportedRecordings.has(recording.id)) {
+        reportedRecordings.add(recording.id);
+        if (recording.status === "completed") ElMessage.success({ message: `录屏已保存：${recording.path}`, duration: 8000 });
+        else ElMessage.error({ message: recording.error || "录屏失败，请查看录屏日志。", duration: 10000 });
       }
     }
     const online = new Set(workspace.devices.filter(d => d.status === "device").map(d => d.serial));
@@ -58,6 +66,22 @@ export async function reload() {
 export async function startMirror(serial) {
   await call("start_mirror", { serial });
   if (workspace.runtime.settings.floatControl) await call("open_control", { serial });
+}
+
+export const activeRecording = serial => workspace.recordings.find(r => r.serial === serial && ["starting", "recording", "stopping"].includes(r.status));
+
+export async function toggleRecording(serial) {
+  const recording = activeRecording(serial);
+  if (recording) {
+    await call("stop_recording", { id: recording.id });
+    await refresh();
+  } else if (controlSerial) {
+    await emitTo("main", "open-recording", { serial });
+    await call("focus_main");
+  } else {
+    workspace.recordingDialog.serial = serial;
+    workspace.recordingDialog.visible = true;
+  }
 }
 
 export function updateTransfer(event) {

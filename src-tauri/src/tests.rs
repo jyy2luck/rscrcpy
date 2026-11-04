@@ -3,6 +3,240 @@ use std::sync::atomic::{AtomicU64, Ordering};
 
 static FIXTURE_ID: AtomicU64 = AtomicU64::new(0);
 
+fn recording_request(serial: &str) -> RecordingRequest {
+    RecordingRequest {
+        serial: serial.into(),
+        format: "mp4".into(),
+        audio: false,
+        video_playback: false,
+        audio_playback: false,
+        orientation: 0,
+        time_limit: 0,
+    }
+}
+
+fn wait_recording(backend: &Backend, id: &str, status: &str) -> RecordingInfo {
+    let deadline = Instant::now() + Duration::from_secs(25);
+    loop {
+        let info = backend
+            .list_recordings()
+            .unwrap()
+            .into_iter()
+            .find(|r| r.id == id)
+            .unwrap();
+        if info.status == status {
+            return info;
+        }
+        assert!(info.status != "error" || status == "error", "{info:?}");
+        assert!(Instant::now() < deadline, "Expected {status}: {info:?}");
+        thread::sleep(Duration::from_millis(30));
+    }
+}
+
+#[test]
+fn recording_validates_options_and_keeps_paths_literal() {
+    let fixture = Fixture::new();
+    let mut settings = fixture.backend.settings().unwrap();
+    settings.extra_args = vec![
+        "--video-source=camera".into(),
+        "--no-video".into(),
+        "--time-limit=1".into(),
+        "--no-playback".into(),
+    ];
+    settings
+        .scrcpy_options
+        .insert("--record-format".into(), "mkv".into());
+    let mut request = recording_request("phone:5555");
+    request.time_limit = 12;
+    request.video_playback = true;
+    request.audio = true;
+    let path = fixture.root.join("视频 ' $(never-executed).mp4");
+    let args = recording::recording_args(&request, &settings, &path).unwrap();
+    assert!(args.contains(&format!("--record={}", path.display())));
+    assert!(args.contains(&"--record-format=mp4".into()));
+    assert!(args.contains(&"--time-limit=12".into()));
+    assert!(args.contains(&"--audio-codec=aac".into()));
+    for arg in [
+        "--no-video",
+        "--no-audio",
+        "--no-video-playback",
+        "--no-playback",
+        "--video-source=camera",
+        "--time-limit=1",
+        "--record-format=mkv",
+    ] {
+        assert!(!args.contains(&arg.to_owned()), "{arg}");
+    }
+    assert!(!path.exists());
+    for format in ["../bad", "avi", ""] {
+        request.format = format.into();
+        assert!(fixture.backend.start_recording(request.clone()).is_err());
+    }
+    request.format = "mp4".into();
+    request.orientation = 45;
+    assert!(fixture.backend.start_recording(request.clone()).is_err());
+    request.orientation = 0;
+    request.time_limit = 86401;
+    assert!(fixture.backend.start_recording(request).is_err());
+    assert!(!fixture.root.join("screenshots").exists());
+    assert!(fixture.backend.recording_path("not-owned").is_err());
+}
+
+#[cfg(unix)]
+fn install_recording_fixture(fixture: &Fixture) {
+    fixture.tool("adb", "exit 0");
+    fixture.tool("scrcpy", r#"
+for arg do
+  case "$arg" in --record=*) record=${arg#--record=} ;; esac
+done
+test -n "$record" || exit 2
+trap 'printf trailer >> "$record"; printf "Recording complete to mp4 file: %s\n" "$record"; exit 0' INT
+printf header > "$record"
+printf 'Recording started to mp4 file: %s\n' "$record"
+while :; do sleep 0.1; done
+"#);
+}
+
+#[cfg(unix)]
+#[test]
+fn recording_stops_gracefully_and_shutdown_finalizes_other_recordings() {
+    let fixture = Fixture::new();
+    install_recording_fixture(&fixture);
+    let first = fixture
+        .backend
+        .start_recording(recording_request("ABC"))
+        .unwrap();
+    wait_recording(&fixture.backend, &first.id, "recording");
+    assert!(fixture
+        .backend
+        .start_recording(recording_request("ABC"))
+        .is_err());
+    assert!(fixture.backend.recording_path(&first.id).is_err());
+    fixture.backend.stop_recording(&first.id).unwrap();
+    let done = wait_recording(&fixture.backend, &first.id, "completed");
+    assert_eq!(fs::read(&done.path).unwrap(), b"headertrailer");
+    fixture.backend.stop_recording(&first.id).unwrap();
+    let second = fixture
+        .backend
+        .start_recording(recording_request("ABC"))
+        .unwrap();
+    let third = fixture
+        .backend
+        .start_recording(recording_request("DEF"))
+        .unwrap();
+    assert_ne!(first.path, second.path);
+    wait_recording(&fixture.backend, &second.id, "recording");
+    wait_recording(&fixture.backend, &third.id, "recording");
+    fixture.backend.shutdown();
+    for recording in fixture.backend.list_recordings().unwrap() {
+        assert_eq!(recording.status, "completed", "{recording:?}");
+        assert_eq!(fs::read(&recording.path).unwrap(), b"headertrailer");
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn recording_does_not_report_success_for_incomplete_or_failed_output() {
+    let fixture = Fixture::new();
+    fixture.tool("adb", "exit 0");
+    for script in ["exit 0", "printf 'Recording failed to file\\n'; exit 1"] {
+        fixture.tool("scrcpy", script);
+        let recording = fixture
+            .backend
+            .start_recording(recording_request("ABC"))
+            .unwrap();
+        let result = wait_recording(&fixture.backend, &recording.id, "error");
+        assert!(result.error.is_some());
+        assert_eq!(result.bytes, 0);
+    }
+}
+
+#[test]
+#[ignore = "Requires an authorized Android device, ESCRCPY_SMOKE_SERIAL / ESCRCPY_SMOKE_TOOLS and ffmpeg / ffprobe"]
+fn real_device_recording() {
+    let serial = env::var("ESCRCPY_SMOKE_SERIAL").unwrap();
+    let tools = PathBuf::from(env::var("ESCRCPY_SMOKE_TOOLS").unwrap());
+    let fixture = Fixture::new();
+    let backend = Backend::new(
+        fixture.root.join("recording-config"),
+        tools,
+        fixture.root.join("录屏 tests"),
+    )
+    .unwrap();
+    struct Cleanup<'a>(&'a Backend);
+    impl Drop for Cleanup<'_> {
+        fn drop(&mut self) {
+            self.0.shutdown();
+        }
+    }
+    let _cleanup = Cleanup(&backend);
+    for (format, mode) in [("mp4", "timed"), ("mkv", "manual"), ("mp4", "shutdown")] {
+        let mut request = recording_request(&serial);
+        request.format = format.into();
+        request.audio = mode == "shutdown";
+        if mode == "timed" {
+            request.time_limit = 4;
+        }
+        let recording = backend.start_recording(request).unwrap();
+        wait_recording(&backend, &recording.id, "recording");
+        if mode != "timed" {
+            thread::sleep(Duration::from_secs(3));
+            if mode == "manual" {
+                backend.stop_recording(&recording.id).unwrap();
+            } else {
+                backend.shutdown();
+            }
+        }
+        let result = wait_recording(&backend, &recording.id, "completed");
+        assert!(result.bytes > 1000, "{result:?}");
+        let output = Command::new("ffprobe")
+            .args([
+                "-v",
+                "error",
+                "-show_entries",
+                "format=duration:stream=codec_type,codec_name",
+                "-of",
+                "json",
+                &result.path,
+            ])
+            .output()
+            .unwrap();
+        assert!(
+            output.status.success(),
+            "{}",
+            String::from_utf8_lossy(&output.stderr)
+        );
+        let metadata: Value = serde_json::from_slice(&output.stdout).unwrap();
+        assert!(
+            metadata["streams"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .any(|s| s["codec_type"] == "video"),
+            "{metadata}"
+        );
+        assert!(
+            metadata["format"]["duration"]
+                .as_str()
+                .unwrap()
+                .parse::<f64>()
+                .unwrap()
+                > 0.5,
+            "{metadata}"
+        );
+        println!("{mode}: {} bytes; {metadata}", result.bytes);
+        let decode = Command::new("ffmpeg")
+            .args(["-v", "error", "-i", &result.path, "-f", "null", "-"])
+            .output()
+            .unwrap();
+        assert!(
+            decode.status.success(),
+            "{}",
+            String::from_utf8_lossy(&decode.stderr)
+        );
+    }
+}
+
 #[test]
 fn parses_devices_and_preserves_unavailable_states() {
     let devices = parse_devices("List of devices attached\nUSB123 device product:oriole model:Pixel_6 device:oriole\n192.168.1.4:5555 offline\n[::1]:5555 unauthorized\nnoaccess no permissions (user in plugdev group)\nadb-phone._adb-tls-connect._tcp device model:Pixel_9\n* daemon started successfully\n\n");

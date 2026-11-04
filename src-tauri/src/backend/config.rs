@@ -124,6 +124,7 @@ impl Backend {
             "volumeDown",
             "mute",
             "screenshot",
+            "record",
             "apps",
             "install",
             "files",
