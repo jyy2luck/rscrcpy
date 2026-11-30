@@ -1,11 +1,22 @@
 use super::*;
 use portable_pty::{native_pty_system, CommandBuilder, PtySize};
 use tauri::ipc::Channel;
+#[cfg(windows)]
+use {
+    std::os::windows::io::{AsRawHandle, BorrowedHandle, OwnedHandle},
+    windows::Win32::{
+        Foundation::{HANDLE, WAIT_OBJECT_0},
+        System::Threading::{TerminateProcess, WaitForSingleObject},
+    },
+};
 
 pub(super) struct TerminalSession {
     master: Box<dyn portable_pty::MasterPty + Send>,
     writer: Box<dyn Write + Send>,
+    #[cfg(not(windows))]
     killer: Box<dyn portable_pty::ChildKiller + Send + Sync>,
+    #[cfg(windows)]
+    process: OwnedHandle,
     #[cfg(unix)]
     pid: Option<u32>,
 }
@@ -29,16 +40,35 @@ impl TerminalSession {
                     .status();
             }
         }
-        self.killer
-            .kill()
-            .or_else(|e| {
-                if e.raw_os_error() == Some(3) {
-                    Ok(())
-                } else {
-                    Err(e)
-                }
-            })
-            .map_err(|e| e.to_string())
+        #[cfg(not(windows))]
+        {
+            self.killer
+                .kill()
+                .or_else(|e| {
+                    if e.raw_os_error() == Some(3) {
+                        Ok(())
+                    } else {
+                        Err(e)
+                    }
+                })
+                .map_err(|e| e.to_string())
+        }
+        #[cfg(windows)]
+        {
+            // portable-pty 0.9.0 incorrectly reports TerminateProcess success as an error.
+            let process = HANDLE(self.process.as_raw_handle());
+            unsafe {
+                TerminateProcess(process, 1)
+                    .or_else(|error| {
+                        if WaitForSingleObject(process, 0) == WAIT_OBJECT_0 {
+                            Ok(())
+                        } else {
+                            Err(error)
+                        }
+                    })
+                    .map_err(|e| e.to_string())
+            }
+        }
     }
 }
 
@@ -99,7 +129,14 @@ impl Backend {
             TerminalSession {
                 master: pair.master,
                 writer,
+                #[cfg(not(windows))]
                 killer: child.clone_killer(),
+                #[cfg(windows)]
+                process: unsafe {
+                    BorrowedHandle::borrow_raw(child.as_raw_handle().ok_or("无法读取终端进程句柄")?)
+                }
+                .try_clone_to_owned()
+                .map_err(|e| e.to_string())?,
                 #[cfg(unix)]
                 pid: child.process_id(),
             },

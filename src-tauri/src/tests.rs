@@ -823,6 +823,25 @@ fn lists_devices_through_an_executable_with_spaces_in_its_path() {
     assert_eq!(fixture.backend.list_devices().unwrap()[0].model, "Pixel 8");
 }
 
+#[test]
+fn output_directory_respects_device_save_preferences() {
+    let fixture = Fixture::new();
+    let global = fixture.root.join("screenshots");
+    let device = fixture.root.join("device screenshots");
+    fixture
+        .backend
+        .save_profile(
+            "ABC",
+            None,
+            serde_json::from_value(serde_json::json!({ "saveDir": device })).unwrap(),
+        )
+        .unwrap();
+    assert_eq!(fixture.backend.output_dir(None).unwrap(), global);
+    assert_eq!(fixture.backend.output_dir(Some("ABC")).unwrap(), device);
+    assert!(device.is_dir());
+    assert_eq!(fixture.backend.output_dir(Some("other")).unwrap(), global);
+}
+
 #[cfg(unix)]
 #[test]
 fn saves_binary_screenshots_without_overwriting_other_files() {
@@ -1326,6 +1345,39 @@ fn app_launch_reports_android_errors_even_when_adb_exits_zero() {
         })
         .unwrap_err();
     assert!(error.contains("Activity class does not exist"));
+}
+
+#[test]
+fn closing_a_terminal_succeeds_before_and_after_exit() {
+    use tauri::ipc::{Channel, InvokeResponseBody};
+    let fixture = Fixture::new();
+    let backend = Arc::new(
+        Backend::new(
+            fixture.root.join("close-terminal"),
+            fixture.backend.tools_dir.clone(),
+            fixture.root.join("pictures"),
+        )
+        .unwrap(),
+    );
+    for exit_first in [false, true] {
+        let (tx, rx) = std::sync::mpsc::channel();
+        let output = Channel::new(move |body| {
+            if let InvokeResponseBody::Json(json) = body {
+                let _ = tx.send(serde_json::from_str::<Value>(&json).unwrap());
+            }
+            Ok(())
+        });
+        let id = backend.open_terminal(None, 80, 24, output).unwrap();
+        if exit_first {
+            backend.write_terminal(&id, "exit\r").unwrap();
+        } else {
+            backend.close_terminal(&id).unwrap();
+        }
+        while rx.recv_timeout(Duration::from_secs(8)).unwrap()["type"] != "exit" {}
+        backend.close_terminal(&id).unwrap();
+        backend.close_terminal(&id).unwrap();
+        assert!(backend.terminals.lock().unwrap().is_empty());
+    }
 }
 
 #[cfg(unix)]

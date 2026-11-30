@@ -8,4 +8,5 @@ import "./styles.css";
 import App from "./App.vue";
 
 initTheme();
+document.addEventListener("contextmenu", event => event.preventDefault());
 createApp(App).use(ElementPlus, { locale: zhCn }).mount("#app");

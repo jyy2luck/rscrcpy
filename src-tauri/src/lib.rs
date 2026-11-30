@@ -274,10 +274,17 @@ async fn screenshot(backend: State<'_, Arc<Backend>>, serial: String) -> Result<
 }
 
 #[tauri::command]
-fn open_output_dir(app: tauri::AppHandle, backend: State<'_, Arc<Backend>>) -> Result<(), String> {
+fn open_output_dir(
+    app: tauri::AppHandle,
+    backend: State<'_, Arc<Backend>>,
+    serial: Option<String>,
+) -> Result<(), String> {
     app.opener()
         .open_path(
-            backend.output_dir()?.to_string_lossy().into_owned(),
+            backend
+                .output_dir(serial.as_deref())?
+                .to_string_lossy()
+                .into_owned(),
             None::<&str>,
         )
         .map_err(|e| e.to_string())

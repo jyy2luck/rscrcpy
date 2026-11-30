@@ -442,8 +442,11 @@ impl Backend {
         Ok(display_path(path))
     }
 
-    pub fn output_dir(&self) -> Result<PathBuf> {
-        let settings = self.settings()?;
+    pub fn output_dir(&self, serial: Option<&str>) -> Result<PathBuf> {
+        let settings = match serial {
+            Some(serial) => self.effective_settings(serial, None)?,
+            None => self.settings()?,
+        };
         validate_settings(&settings)?;
         let path = PathBuf::from(settings.save_dir);
         fs::create_dir_all(&path).map_err(|e| e.to_string())?;
