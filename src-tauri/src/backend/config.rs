@@ -262,6 +262,7 @@ fn validate_profile(profile: &Profile) -> Result<()> {
         "maxSize",
         "maxFps",
         "bitrateMbps",
+        "nativeMirror",
         "audio",
         "stayAwake",
         "showTouches",

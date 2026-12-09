@@ -953,6 +953,41 @@ fn owns_and_stops_mirror_processes() {
 
 #[cfg(unix)]
 #[test]
+fn native_mirror_reports_first_frame_and_stops_on_stdin_close() {
+    let fixture = Fixture::new();
+    let mut log = ProcessLog {
+        native_mirror: true,
+        ..ProcessLog::default()
+    };
+    log.push_line("[server] INFO: Device: test".into());
+    assert!(!log.ready);
+    let mut command = tool_command(Path::new("/bin/sh"));
+    let closed = fixture.backend.tools_dir.join("native-mirror-closed");
+    command.args([
+        "-c",
+        "printf 'RSCRCPY_READY\\n'; read -r input || touch \"$1\"",
+        "sh",
+    ]);
+    command.arg(&closed);
+    fixture
+        .backend
+        .spawn_mirror_process("ABC", "ABC", command, true)
+        .unwrap();
+    let deadline = Instant::now() + Duration::from_secs(3);
+    while fixture.backend.sessions().unwrap()[0].status != "running" {
+        assert!(
+            Instant::now() < deadline,
+            "native mirror did not become ready"
+        );
+        thread::sleep(Duration::from_millis(20));
+    }
+    fixture.backend.stop_mirror("ABC").unwrap();
+    assert!(closed.is_file());
+    assert_eq!(fixture.backend.sessions().unwrap()[0].status, "stopped");
+}
+
+#[cfg(unix)]
+#[test]
 fn timeout_also_closes_inherited_output_pipes() {
     let mut command = tool_command(Path::new("/bin/sh"));
     command.args(["-c", "sleep 30"]);

@@ -4,10 +4,19 @@ version = "0.1.0"
 description = "Android device manager powered by Rust and scrcpy"
 edition = "2021"
 license = "Apache-2.0"
+default-run = "rscrcpy"
 
 [lib]
 name = "rscrcpy_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
+
+[[bin]]
+name = "rscrcpy-mirror"
+path = "src/bin/rscrcpy-mirror.rs"
+required-features = ["native-mirror"]
+
+[features]
+native-mirror = ["dep:ffmpeg-next", "dep:sdl3"]
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }
@@ -22,6 +31,8 @@ portable-pty = "0.9"
 tempfile = "3"
 shell-words = "1"
 tauri-plugin-clipboard-manager = "2"
+ffmpeg-next = { version = "9.1.0", default-features = false, features = ["format", "software-scaling"], optional = true }
+sdl3 = { version = "0.23.0", features = ["build-from-source-static"], optional = true }
 
 [target.'cfg(windows)'.dependencies]
 windows = { version = "0.62", features = ["Win32_UI_Shell", "Win32_System_Threading"] }

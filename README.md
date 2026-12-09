@@ -6,7 +6,7 @@
 
 Rscrcpy 基于 [Escrcpy](https://github.com/viarotel-org/escrcpy) 重构，使用 **Rust + Tauri 2** 管理设备、进程和桌面能力，使用 **Vue 3 + Element Plus** 构建界面。设备连接与投屏由 adb 和 [scrcpy](https://github.com/Genymobile/scrcpy) 提供。
 
-当前版本为 **0.1.0**，已实现主要设备管理流程，投屏使用独立 scrcpy 窗口。
+当前版本为 **0.1.0**，投屏使用独立窗口。macOS 可在「设置 → 画面」开启「Rust 投屏（USB 画面与点击）」，使用 SDL3 和 FFmpeg 显示 H.264 画面，并将鼠标左键点击传给设备。Rust 模式使用最大尺寸、帧率上限和视频码率设置。需要键盘、音频或高级投屏参数时，关闭该选项使用 scrcpy 客户端。无线投屏和录屏继续使用 scrcpy 客户端。
 
 ## 特点
 
@@ -56,7 +56,7 @@ Rscrcpy 基于 [Escrcpy](https://github.com/viarotel-org/escrcpy) 重构，使�
 
 ### macOS
 
-将 `Rscrcpy.app` 放入「应用程序」目录后打开。当前已有 Apple Silicon 构建；Intel Mac 需要自行构建和验证。
+适用于 macOS 11 及更新版本。将 `Rscrcpy.app` 放入「应用程序」目录后打开。当前已有 Apple Silicon 构建；Intel Mac 需要自行构建和验证。
 
 应用尚未配置分发签名与公证，macOS 可能提示无法验证开发者。确认应用来源后，可按系统提示在「系统设置 → 隐私与安全性」中允许打开。
 
@@ -123,17 +123,11 @@ Windows 安装版与免安装版共用此目录，移动程序不会移动配置
 ### 环境准备
 
 - Node.js 22.12+、pnpm 10、Rust stable。
-- [Tauri 平台开发依赖](https://v2.tauri.app/start/prerequisites/)：macOS 需要 Xcode 开发工具，Windows 需要 C++ Build Tools 和 WebView2，Linux 需要 WebKitGTK 4.1 等依赖。
-- 同级目录下的原 Escrcpy 仓库及其工具资源：
+- macOS 需要 Xcode 开发工具，Windows 需要 C++ Build Tools 和 WebView2，Linux 需要 WebKitGTK 4.1 等依赖。[Tauri 平台开发依赖](https://v2.tauri.app/start/prerequisites/)
+- macOS 构建还需要 Git 和 CMake。首次准备工具时会从固定版本源码构建 FFmpeg 7.1.6，之后复用构建缓存。应用包随附 FFmpeg 动态库及其许可证。[FFmpeg 源码](https://github.com/FFmpeg/FFmpeg/tree/bfc1195a2bc9b3d88cd4d1fddfb23193a6ef08ee)
+- Linux 上运行 `pnpm check` 还需要 `unzip` 解压 Windows 图标检查所用的发布包。
 
-```text
-workspace/
-├── escrcpy/
-│   └── desktop/electron/resources/extra/
-└── rscrcpy/
-```
-
-开发和构建会从 `../escrcpy/desktop/electron/resources/extra/` 复制目标平台的工具。打包后的应用无需该参考目录。以下命令均在 `rscrcpy/` 中执行。
+开发和打包会下载目标平台的 scrcpy 4.1 官方发布包，校验 SHA-256 后提取随应用分发的 `adb`、`scrcpy` 和 `scrcpy-server`。首次准备某个平台的工具需要联网，后续使用 `src-tauri/target/tool-downloads/` 中的缓存。以下命令均在 `rscrcpy/` 中执行。[scrcpy 4.1](https://github.com/Genymobile/scrcpy/releases/tag/v4.1)
 
 ### 启动与检查
 
@@ -216,11 +210,13 @@ PATH="$(brew --prefix llvm)/bin:$PATH" pnpm tauri build --target x86_64-pc-windo
 
 ### Linux
 
-安装平台开发依赖并确认参考仓库有对应架构的工具资源后，在 Linux 上运行：
+安装平台开发依赖后，在 Linux 上运行：
 
 ```sh
 pnpm build
 ```
+
+Linux ARM64 需要在 ARM64 构建机的 `PATH` 中安装 `adb` 和自行构建的 scrcpy 4.1。打包会复制这两个客户端并下载配套的 `scrcpy-server`。目标机器需要具备这些客户端链接的系统库。[scrcpy 4.1 构建说明](https://github.com/Genymobile/scrcpy/blob/v4.1/doc/build.md)
 
 ## 文档
 

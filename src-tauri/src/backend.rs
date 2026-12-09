@@ -38,6 +38,7 @@ pub struct Settings {
     pub max_size: u16,
     pub max_fps: u16,
     pub bitrate_mbps: u16,
+    pub native_mirror: bool,
     pub audio: bool,
     pub stay_awake: bool,
     pub show_touches: bool,
@@ -73,6 +74,7 @@ pub struct Device {
 pub struct Bootstrap {
     pub settings: Settings,
     pub tools: Tools,
+    pub native_mirror_available: bool,
     pub config_path: String,
     pub version: &'static str,
     pub config: Configuration,
@@ -97,6 +99,7 @@ pub struct SessionInfo {
 #[derive(Default)]
 struct ProcessLog {
     lines: VecDeque<String>,
+    native_mirror: bool,
     ready: bool,
     recording_started: bool,
     recording_complete: bool,
@@ -108,10 +111,14 @@ impl ProcessLog {
         self.recording_started |= line.contains("Recording started to ");
         self.recording_complete |= line.contains("Recording complete to ");
         self.recording_failed |= line.contains("Recording failed to ");
-        // Client stdout is buffered when piped; the server device line arrives promptly.
-        self.ready |= line.contains("Renderer:")
-            || line.contains("Texture:")
-            || line.contains("[server] INFO: Device:");
+        self.ready |= if self.native_mirror {
+            line == "RSCRCPY_READY"
+        } else {
+            // Client stdout is buffered when piped; the server device line arrives promptly.
+            line.contains("Renderer:")
+                || line.contains("Texture:")
+                || line.contains("[server] INFO: Device:")
+        };
         self.lines.push_back(line);
         if self.lines.len() > 150 {
             self.lines.pop_front();
@@ -124,6 +131,21 @@ struct Session {
     child: Child,
     log: Arc<Mutex<ProcessLog>>,
     stopped: bool,
+}
+
+impl Session {
+    fn stop(&mut self) -> Result<()> {
+        if self.child.stdin.take().is_some() {
+            let deadline = Instant::now() + Duration::from_secs(6);
+            while Instant::now() < deadline {
+                if self.child.try_wait().map_err(|e| e.to_string())?.is_some() {
+                    return Ok(());
+                }
+                thread::sleep(Duration::from_millis(20));
+            }
+        }
+        terminate(&mut self.child)
+    }
 }
 
 pub struct Backend {
@@ -193,6 +215,7 @@ impl Backend {
                     .find_tool("scrcpy", &settings.scrcpy_path)
                     .map(display_path),
             },
+            native_mirror_available: self.native_mirror_path().is_some(),
             settings,
             config_path: self.config_path.to_string_lossy().into_owned(),
             version: env!("CARGO_PKG_VERSION"),
@@ -297,11 +320,45 @@ impl Backend {
         validate_serial(serial)?;
         let settings = self.effective_settings(serial, None)?;
         validate_settings(&settings)?;
-        self.spawn_mirror(serial, mirror_args(serial, &settings), &settings)
+        if settings.native_mirror && !serial.contains(':') && !serial.starts_with("adb-") {
+            if let Some(executable) = self.native_mirror_path() {
+                return self.spawn_native_mirror(serial, &executable, &settings);
+            }
+        }
+        self.spawn_session(serial, serial, mirror_args(serial, &settings), &settings)
     }
 
-    fn spawn_mirror(&self, serial: &str, args: Vec<String>, settings: &Settings) -> Result<()> {
-        self.spawn_session(serial, serial, args, settings)
+    fn native_mirror_path(&self) -> Option<PathBuf> {
+        if !cfg!(feature = "native-mirror") {
+            return None;
+        }
+        let path = env::current_exe()
+            .ok()?
+            .with_file_name(format!("rscrcpy-mirror{}", env::consts::EXE_SUFFIX));
+        path.is_file().then_some(path)
+    }
+
+    fn spawn_native_mirror(
+        &self,
+        serial: &str,
+        executable: &Path,
+        settings: &Settings,
+    ) -> Result<()> {
+        let adb = self
+            .find_tool("adb", &settings.adb_path)
+            .ok_or("未找到 adb，请检查设置。")?;
+        let server = self.tools_dir.join("scrcpy-server");
+        if !server.is_file() {
+            return Err("缺少 Rust 投屏所需的 scrcpy-server。".into());
+        }
+        let mut command = tool_command(executable);
+        command.arg(adb).arg(serial).arg(server).args([
+            settings.max_size.to_string(),
+            settings.max_fps.to_string(),
+            settings.bitrate_mbps.to_string(),
+        ]);
+        command.envs(&settings.environment);
+        self.spawn_mirror_process(serial, serial, command, true)
     }
 
     fn spawn_session(
@@ -317,6 +374,24 @@ impl Backend {
         let adb = self
             .find_tool("adb", &settings.adb_path)
             .ok_or("未找到 adb，请检查设置。")?;
+        let mut command = tool_command(&scrcpy);
+        command.args(args);
+        command.envs(&settings.environment);
+        command.env("ADB", adb);
+        command.env("SCRCPY_ICON_DIR", &self.tools_dir);
+        if scrcpy.parent() == Some(self.tools_dir.as_path()) {
+            command.env("SCRCPY_SERVER_PATH", self.tools_dir.join("scrcpy-server"));
+        }
+        self.spawn_mirror_process(key, serial, command, false)
+    }
+
+    fn spawn_mirror_process(
+        &self,
+        key: &str,
+        serial: &str,
+        mut command: Command,
+        native_mirror: bool,
+    ) -> Result<()> {
         let mut sessions = self.sessions.lock().map_err(|e| e.to_string())?;
         if let Some(session) = sessions.get_mut(key) {
             if session
@@ -328,22 +403,19 @@ impl Backend {
                 return Err("此设备已经在投屏。".into());
             }
         }
-        let mut command = tool_command(&scrcpy);
-        command.args(args);
-        command.envs(&settings.environment);
-        command.env("ADB", adb);
-        command.env("SCRCPY_ICON_DIR", &self.tools_dir);
-        if scrcpy.parent() == Some(self.tools_dir.as_path()) {
-            command.env("SCRCPY_SERVER_PATH", self.tools_dir.join("scrcpy-server"));
-        }
-        command
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped())
-            .stdin(Stdio::null());
+        command.stdout(Stdio::piped()).stderr(Stdio::piped());
+        command.stdin(if native_mirror {
+            Stdio::piped()
+        } else {
+            Stdio::null()
+        });
         let mut child = command
             .spawn()
-            .map_err(|e| format!("无法启动 scrcpy：{e}"))?;
-        let log = Arc::new(Mutex::new(ProcessLog::default()));
+            .map_err(|e| format!("无法启动投屏进程：{e}"))?;
+        let log = Arc::new(Mutex::new(ProcessLog {
+            native_mirror,
+            ..ProcessLog::default()
+        }));
         if let Some(stdout) = child.stdout.take() {
             read_log(stdout, Arc::clone(&log));
         }
@@ -396,7 +468,7 @@ impl Backend {
     pub fn stop_mirror(&self, serial: &str) -> Result<()> {
         let mut sessions = self.sessions.lock().map_err(|e| e.to_string())?;
         if let Some(session) = sessions.get_mut(serial) {
-            terminate(&mut session.child)?;
+            session.stop()?;
             session.stopped = true;
         }
         Ok(())
@@ -468,8 +540,8 @@ impl Backend {
         }
         if let Ok(mut sessions) = self.sessions.lock() {
             for session in sessions.values_mut() {
-                if let Err(error) = terminate(&mut session.child) {
-                    eprintln!("关闭 scrcpy 失败：{error}");
+                if let Err(error) = session.stop() {
+                    eprintln!("关闭投屏进程失败：{error}");
                 }
             }
         }

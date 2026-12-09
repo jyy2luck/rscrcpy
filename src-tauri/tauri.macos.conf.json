@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "build": {
+    "features": ["native-mirror"],
+    "beforeDevCommand": "pnpm prepare:tools && cargo build --manifest-path src-tauri/Cargo.toml --features native-mirror --bin rscrcpy-mirror && pnpm dev:web"
+  },
+  "bundle": {
+    "macOS": {
+      "minimumSystemVersion": "11.0",
+      "frameworks": [
+        "target/mirror-ffmpeg/install/lib/libavcodec.61.dylib",
+        "target/mirror-ffmpeg/install/lib/libavformat.61.dylib",
+        "target/mirror-ffmpeg/install/lib/libavutil.59.dylib",
+        "target/mirror-ffmpeg/install/lib/libswscale.8.dylib"
+      ],
+      "files": {
+        "Resources/FFmpeg-COPYING.LGPLv2.1": "target/mirror-ffmpeg/install/COPYING.LGPLv2.1"
+      }
+    }
+  }
+}
