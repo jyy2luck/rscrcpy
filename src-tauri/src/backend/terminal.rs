@@ -1,6 +1,5 @@
 use super::*;
 use portable_pty::{native_pty_system, CommandBuilder, PtySize};
-use tauri::ipc::Channel;
 #[cfg(windows)]
 use {
     std::os::windows::io::{AsRawHandle, BorrowedHandle, OwnedHandle},
@@ -85,7 +84,7 @@ impl Backend {
         serial: Option<String>,
         columns: u16,
         rows: u16,
-        output: Channel<TerminalEvent>,
+        output: impl EventSink<TerminalEvent>,
     ) -> Result<String> {
         let size = terminal_size(columns, rows)?;
         let mut sessions = self.terminals.lock().map_err(|e| e.to_string())?;

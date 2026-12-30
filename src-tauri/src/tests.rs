@@ -661,7 +661,6 @@ fn file_operations_handle_quotes_newlines_and_edit_conflicts() {
 #[cfg(unix)]
 #[test]
 fn recursive_transfers_cancel_and_install_failures_are_reported() {
-    use tauri::ipc::{Channel, InvokeResponseBody};
     let fixture = Fixture::new();
     fake_filesystem_adb(&fixture);
     let backend = Arc::new(
@@ -679,12 +678,10 @@ fn recursive_transfers_cancel_and_install_failures_are_reported() {
     fs::create_dir_all(&remote).unwrap();
     let run_task = |request: TransferRequest| {
         let (tx, rx) = std::sync::mpsc::channel();
-        let output = Channel::new(move |body| {
-            if let InvokeResponseBody::Json(json) = body {
-                let _ = tx.send(serde_json::from_str::<Value>(&json).unwrap());
-            }
+        let output = move |event: TransferEvent| {
+            let _ = tx.send(serde_json::to_value(event).unwrap());
             Ok(())
-        });
+        };
         let id = backend.start_transfer(request, output).unwrap();
         (id, rx)
     };
@@ -770,7 +767,6 @@ fn recursive_transfers_cancel_and_install_failures_are_reported() {
 #[cfg(unix)]
 #[test]
 fn local_pty_accepts_input_resizes_and_reaps_sessions() {
-    use tauri::ipc::{Channel, InvokeResponseBody};
     let fixture = Fixture::new();
     let backend = Arc::new(
         Backend::new(
@@ -781,12 +777,10 @@ fn local_pty_accepts_input_resizes_and_reaps_sessions() {
         .unwrap(),
     );
     let (tx, rx) = std::sync::mpsc::channel();
-    let output = Channel::new(move |body| {
-        if let InvokeResponseBody::Json(json) = body {
-            let _ = tx.send(serde_json::from_str::<Value>(&json).unwrap());
-        }
+    let output = move |event: TerminalEvent| {
+        let _ = tx.send(serde_json::to_value(event).unwrap());
         Ok(())
-    });
+    };
     let id = backend.open_terminal(None, 80, 24, output).unwrap();
     backend.resize_terminal(&id, 100, 30).unwrap();
     backend
@@ -1053,7 +1047,6 @@ fn real_device_smoke() {
 #[test]
 #[ignore = "Requires authorized Android device and ESCRCPY_SMOKE_SERIAL / TOOLS / APK"]
 fn real_device_workspace() {
-    use tauri::ipc::{Channel, InvokeResponseBody};
     let fixture = Fixture::new();
     let serial = env::var("ESCRCPY_SMOKE_SERIAL").unwrap();
     let tools = PathBuf::from(env::var("ESCRCPY_SMOKE_TOOLS").unwrap());
@@ -1115,12 +1108,10 @@ fn real_device_workspace() {
     fs::write(source.join(filename), "original\n你好\n").unwrap();
     let task = |direction: &str, sources: Vec<String>, destination: String| {
         let (tx, rx) = std::sync::mpsc::channel();
-        let output = Channel::new(move |body| {
-            if let InvokeResponseBody::Json(json) = body {
-                let _ = tx.send(serde_json::from_str::<Value>(&json).unwrap());
-            }
+        let output = move |event: TransferEvent| {
+            let _ = tx.send(serde_json::to_value(event).unwrap());
             Ok(())
-        });
+        };
         backend
             .start_transfer(
                 TransferRequest {
@@ -1196,12 +1187,10 @@ fn real_device_workspace() {
     assert!(download.join("source/empty").is_dir());
     println!("Files: recursive upload/download, Unicode/quotes, edit conflict, rename/copy passed");
     let (tx, rx) = std::sync::mpsc::channel();
-    let output = Channel::new(move |body| {
-        if let InvokeResponseBody::Json(json) = body {
-            let _ = tx.send(serde_json::from_str::<Value>(&json).unwrap());
-        }
+    let output = move |event: TerminalEvent| {
+        let _ = tx.send(serde_json::to_value(event).unwrap());
         Ok(())
-    });
+    };
     let id = backend
         .open_terminal(Some(serial.clone()), 80, 24, output)
         .unwrap();
@@ -1384,7 +1373,6 @@ fn app_launch_reports_android_errors_even_when_adb_exits_zero() {
 
 #[test]
 fn closing_a_terminal_succeeds_before_and_after_exit() {
-    use tauri::ipc::{Channel, InvokeResponseBody};
     let fixture = Fixture::new();
     let backend = Arc::new(
         Backend::new(
@@ -1396,12 +1384,10 @@ fn closing_a_terminal_succeeds_before_and_after_exit() {
     );
     for exit_first in [false, true] {
         let (tx, rx) = std::sync::mpsc::channel();
-        let output = Channel::new(move |body| {
-            if let InvokeResponseBody::Json(json) = body {
-                let _ = tx.send(serde_json::from_str::<Value>(&json).unwrap());
-            }
+        let output = move |event: TerminalEvent| {
+            let _ = tx.send(serde_json::to_value(event).unwrap());
             Ok(())
-        });
+        };
         let id = backend.open_terminal(None, 80, 24, output).unwrap();
         if exit_first {
             backend.write_terminal(&id, "exit\r").unwrap();
@@ -1418,7 +1404,6 @@ fn closing_a_terminal_succeeds_before_and_after_exit() {
 #[cfg(unix)]
 #[test]
 fn closing_a_pty_terminates_foreground_jobs() {
-    use tauri::ipc::{Channel, InvokeResponseBody};
     let fixture = Fixture::new();
     let backend = Arc::new(
         Backend::new(
@@ -1430,12 +1415,10 @@ fn closing_a_pty_terminates_foreground_jobs() {
     );
     let marker = fixture.root.join("job.pid");
     let (tx, rx) = std::sync::mpsc::channel();
-    let output = Channel::new(move |body| {
-        if let InvokeResponseBody::Json(json) = body {
-            let _ = tx.send(serde_json::from_str::<Value>(&json).unwrap());
-        }
+    let output = move |event: TerminalEvent| {
+        let _ = tx.send(serde_json::to_value(event).unwrap());
         Ok(())
-    });
+    };
     let id = backend.open_terminal(None, 80, 24, output).unwrap();
     backend
         .write_terminal(

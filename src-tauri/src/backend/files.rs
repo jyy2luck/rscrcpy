@@ -1,6 +1,5 @@
 use super::devices::quote;
 use super::*;
-use tauri::ipc::Channel;
 
 #[derive(Clone, Debug, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -233,7 +232,7 @@ impl Backend {
     pub fn start_transfer(
         self: &Arc<Self>,
         request: TransferRequest,
-        channel: Channel<TransferEvent>,
+        channel: impl EventSink<TransferEvent>,
     ) -> Result<String> {
         validate_serial(&request.serial)?;
         if !["upload", "download", "install"].contains(&request.direction.as_str())
@@ -304,7 +303,7 @@ impl Backend {
         &self,
         request: &TransferRequest,
         cancel: &AtomicBool,
-        channel: &Channel<TransferEvent>,
+        channel: &impl EventSink<TransferEvent>,
         event: &mut TransferEvent,
     ) -> Result<()> {
         let mut files = Vec::new();

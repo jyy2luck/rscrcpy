@@ -16,7 +16,22 @@ use std::{
     time::{Duration, Instant, SystemTime, UNIX_EPOCH},
 };
 
-type Result<T> = std::result::Result<T, String>;
+pub(crate) type Result<T> = std::result::Result<T, String>;
+
+/// Small transport boundary for background events. The UI layer supplies the
+/// concrete sink, so backend workers do not depend on a window framework.
+pub(crate) trait EventSink<T>: Send + Sync + 'static {
+    fn send(&self, event: T) -> Result<()>;
+}
+
+impl<T, F> EventSink<T> for F
+where
+    F: Fn(T) -> Result<()> + Send + Sync + 'static,
+{
+    fn send(&self, event: T) -> Result<()> {
+        self(event)
+    }
+}
 
 mod config;
 mod devices;

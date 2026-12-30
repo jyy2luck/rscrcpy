@@ -1,5 +1,6 @@
-#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
-
 fn main() {
-    rscrcpy_lib::run();
+    if let Err(error) = rscrcpy_lib::run() {
+        eprintln!("Rscrcpy 启动失败：{error}");
+        std::process::exit(1);
+    }
 }

@@ -206,8 +206,8 @@ async function selfTest(work) {
 }
 
 async function prepareTools(work) {
-  const platform = process.env.TAURI_ENV_TARGET_TRIPLE
-    ? targetDirectory(process.env.TAURI_ENV_TARGET_TRIPLE)
+  const platform = process.env.RSCRCPY_TARGET_TRIPLE
+    ? targetDirectory(process.env.RSCRCPY_TARGET_TRIPLE)
     : platformDirectory(process.platform, process.arch);
   const destination = join(root, "src-tauri/resources/tools");
   const tools = join(work, "tools");

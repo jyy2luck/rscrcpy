@@ -18,7 +18,7 @@ pub struct DiscoveryService {
     pub port: u16,
 }
 
-#[derive(Serialize)]
+#[derive(Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AndroidApp {
     pub package: String,
