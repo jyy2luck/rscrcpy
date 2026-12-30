@@ -52,6 +52,10 @@ cargo run --manifest-path scripts/Cargo.toml -- --package
 
 打包命令构建发布版本并生成 `scripts/target/dist/<平台>/`。默认使用 scrcpy 投屏，需包含可选 Rust 投屏程序时追加 `--native-mirror`。跨平台构建通过 `RSCRCPY_TARGET_TRIPLE` 指定已安装工具链的目标。构建脚本调用系统下载、校验和解压工具。
 
+GitHub Actions 的 Package 工作流在推送到 `main`、`ci/package` 或推送 `v*` 标签时执行。工作流合入默认分支后也可手动触发。运行页提供 macOS 通用包、Windows x64、Linux x64 三份产物，每份包含压缩包和 SHA-256 文件。工作流默认使用 scrcpy 投屏，不自动发布 Release。
+
+在 macOS 上运行 `bash scripts/package-macos.sh` 可生成 `scripts/target/dist/mac/Rscrcpy-mac.zip`。同一个应用支持 Apple Silicon 和 Intel，使用本地临时签名，未经 Apple 公证。
+
 界面核对方式、组件选择和当前差异见 [CPUI 迁移核对表](docs/cpui-migration.md)。
 
 ## 目录
@@ -64,4 +68,8 @@ cargo run --manifest-path scripts/Cargo.toml -- --package
 
 ## 许可
 
-Apache-2.0。Rscrcpy 基于 Escrcpy 的功能范围进行 Rust 重构，设备协议与投屏能力依赖 adb 和 scrcpy。
+Rscrcpy 采用 [Apache License 2.0](LICENSE)。本项目参考 [Escrcpy](https://github.com/viarotel-org/escrcpy) 的功能设计，使用 Rust 和 CPUI 重构。感谢 viarotel 和原项目贡献者。
+
+第三方组件保留各自的版权和许可。组件来源、许可文本和源码获取方式见 [第三方声明](THIRD_PARTY_NOTICES.md)。
+
+发布时请在二进制包的下载位置同时提供对应的 LGPL 组件源码、构建脚本及所需的重新链接材料。Linux ARM64 使用构建主机上的 adb 和 scrcpy，发布前须核对实际版本并补齐对应声明。

@@ -1,0 +1,51 @@
+name: Package
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, ci/package]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-15
+            platform: mac
+          - os: windows-2022
+            platform: win
+          - os: ubuntu-24.04
+            platform: linux-x64
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - run: rustup update stable --no-self-update
+      - run: rustup default stable
+      - if: runner.os == 'Linux'
+        run: sudo apt-get update && sudo apt-get install -y libfontconfig1-dev libxkbcommon-dev libwayland-dev
+      - if: runner.os == 'macOS'
+        run: bash scripts/package-macos.sh
+      - if: runner.os != 'macOS'
+        run: cargo run --locked --manifest-path scripts/Cargo.toml -- --package
+      - name: Verify archive
+        shell: bash
+        working-directory: scripts/target/dist/${{ matrix.platform }}
+        run: |
+          if [[ "$RUNNER_OS" == macOS ]]; then
+            shasum -a 256 -c *.sha256
+          else
+            sha256sum -c *.sha256
+          fi
+      - uses: actions/upload-artifact@v6
+        with:
+          name: Rscrcpy-${{ matrix.platform }}
+          path: scripts/target/dist/${{ matrix.platform }}/Rscrcpy-*.*
+          if-no-files-found: error
+          compression-level: 0

@@ -246,6 +246,30 @@ fn prepare(target: &str, work: &Path) -> Result<PathBuf> {
     Ok(tools)
 }
 
+fn copy_licenses(target: &str, resources: &Path) -> Result<()> {
+    for file in ["LICENSE", "THIRD_PARTY_NOTICES.md"] {
+        fs::copy(file, resources.join(file))?;
+    }
+    fs::copy(
+        "licenses/COPYING.LGPLv2.1",
+        resources.join("COPYING.LGPLv2.1"),
+    )?;
+    let dir = resources.join("licenses");
+    fs::create_dir(&dir)?;
+    for file in ["scrcpy.txt", "SDL.txt", "dav1d.txt"] {
+        fs::copy(Path::new("licenses").join(file), dir.join(file))?;
+    }
+    let notice = match target {
+        "win" => "NOTICE-win.txt",
+        "mac-arm64" | "mac-x64" => "NOTICE-darwin.txt",
+        "linux-x64" => "NOTICE-linux.txt",
+        "linux-arm64" => return Ok(()), // Host tools come from the build machine.
+        _ => return Err("未知许可平台".into()),
+    };
+    fs::copy(Path::new("licenses").join(notice), dir.join(notice))?;
+    Ok(())
+}
+
 fn package(
     target: &str,
     triple: &str,
@@ -316,7 +340,7 @@ fn package(
     fs::create_dir_all(&bin)?;
     fs::create_dir_all(&resources)?;
     fs::rename(tools, resources.join("tools"))?;
-    fs::copy("LICENSE", resources.join("LICENSE"))?;
+    copy_licenses(target, &resources)?;
     let ext = if target == "win" { ".exe" } else { "" };
     let executable = format!("rscrcpy{ext}");
     fs::copy(build.join(&executable), bin.join(&executable))?;
@@ -337,10 +361,6 @@ fn package(
             ] {
                 fs::copy(ffmpeg.join("lib").join(name), libs.join(name))?;
             }
-            fs::copy(
-                ffmpeg.join("COPYING.LGPLv2.1"),
-                resources.join("COPYING.LGPLv2.1"),
-            )?;
             let viewer = bin.join(mirror);
             if !output(Command::new("otool").arg("-l").arg(&viewer))?
                 .contains("@executable_path/../Frameworks")
@@ -438,6 +458,14 @@ fn main() -> Result<()> {
             ("aarch64-unknown-linux-gnu", "linux-arm64"),
         ] {
             assert_eq!(platform(triple)?, target);
+            let resources = work.path().join(target);
+            fs::create_dir(&resources)?;
+            copy_licenses(target, &resources)?;
+            assert!(resources.join("THIRD_PARTY_NOTICES.md").is_file());
+            assert!(resources.join("COPYING.LGPLv2.1").is_file());
+            if target == "win" {
+                assert!(resources.join("licenses/NOTICE-win.txt").is_file());
+            }
         }
         assert!(platform("aarch64-pc-windows-msvc").is_err());
         assert!(platform("x86_64-unknown-freebsd").is_err());
