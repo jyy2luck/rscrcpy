@@ -76,7 +76,7 @@ fn download(base: &str, name: &str, hash: &str) -> Result<PathBuf> {
         }
     }
     fs::create_dir_all(&cache)?;
-    let tmp = tempfile::NamedTempFile::new_in(&cache)?;
+    let tmp = tempfile::NamedTempFile::new_in(&cache)?.into_temp_path();
     run(Command::new("curl")
         .args([
             "-fL",
@@ -88,9 +88,9 @@ fn download(base: &str, name: &str, hash: &str) -> Result<PathBuf> {
             "=https",
             "-o",
         ])
-        .arg(tmp.path())
+        .arg(&tmp)
         .arg(format!("{base}/{name}")))?;
-    if digest(tmp.path())? != hash {
+    if digest(&tmp)? != hash {
         return Err(format!("{name} 的 SHA-256 校验失败").into());
     }
     tmp.persist(&file)?;
