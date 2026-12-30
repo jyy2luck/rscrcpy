@@ -18,7 +18,8 @@ for binary in MacOS/rscrcpy Resources/tools/scrcpy; do
 done
 # Platform-Tools already ships a universal adb.
 for binary in MacOS/rscrcpy Resources/tools/{scrcpy,adb}; do
-  lipo "$app/Contents/$binary" -verify_arch arm64 x86_64
+  lipo "$app/Contents/$binary" -verify_arch arm64
+  lipo "$app/Contents/$binary" -verify_arch x86_64
 done
 codesign --force --deep --sign - "$app"
 codesign --verify --deep --strict "$app"
