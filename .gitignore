@@ -6,3 +6,4 @@ src-tauri/resources/tools/
 .DS_Store
 *.log
 .huashu-design/
+/scripts/target/

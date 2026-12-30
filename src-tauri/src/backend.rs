@@ -39,7 +39,7 @@ mod files;
 mod recording;
 mod terminal;
 pub use config::{Configuration, Profile};
-pub use devices::{AndroidApp, DeviceDetails, DiscoveryService, LaunchRequest};
+pub use devices::{AndroidApp, DeviceDetails, LaunchRequest};
 pub use files::{FileEntry, FileRequest, TransferEvent, TransferRequest};
 pub use recording::{RecordingInfo, RecordingRequest};
 pub use terminal::TerminalEvent;
@@ -263,6 +263,12 @@ impl Backend {
             .find(|path| path.is_file())
     }
 
+    fn bundled_server(&self, scrcpy: &Path) -> Option<PathBuf> {
+        // System installs can keep the server under share/scrcpy instead of bin.
+        let server = self.tools_dir.join("scrcpy-server");
+        (scrcpy.parent() == Some(self.tools_dir.as_path()) && server.is_file()).then_some(server)
+    }
+
     fn adb_command(&self) -> Result<Command> {
         let settings = self.settings()?;
         let adb = self
@@ -394,8 +400,8 @@ impl Backend {
         command.envs(&settings.environment);
         command.env("ADB", adb);
         command.env("SCRCPY_ICON_DIR", &self.tools_dir);
-        if scrcpy.parent() == Some(self.tools_dir.as_path()) {
-            command.env("SCRCPY_SERVER_PATH", self.tools_dir.join("scrcpy-server"));
+        if let Some(server) = self.bundled_server(&scrcpy) {
+            command.env("SCRCPY_SERVER_PATH", server);
         }
         self.spawn_mirror_process(key, serial, command, false)
     }

@@ -1,0 +1,14 @@
+[package]
+name = "prepare-tools"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "prepare-tools"
+path = "prepare-tools.rs"
+
+[dependencies]
+editpe = { version = "0.2.4", default-features = false, features = ["std"] }
+tempfile = "3"
+zerocopy = "0.8"

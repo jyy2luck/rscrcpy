@@ -108,8 +108,8 @@ impl Backend {
         }
         command.env("ADB", adb);
         command.env("SCRCPY_ICON_DIR", &self.tools_dir);
-        if scrcpy.parent() == Some(self.tools_dir.as_path()) {
-            command.env("SCRCPY_SERVER_PATH", self.tools_dir.join("scrcpy-server"));
+        if let Some(server) = self.bundled_server(&scrcpy) {
+            command.env("SCRCPY_SERVER_PATH", server);
         }
         fs::create_dir_all(directory).map_err(|e| format!("无法创建录屏保存目录：{e}"))?;
         // Reserve a unique filename before scrcpy opens it; never reuse a previous recording.

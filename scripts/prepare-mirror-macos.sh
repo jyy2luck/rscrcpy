@@ -2,7 +2,7 @@
 set -euo pipefail
 
 root=$(cd "$(dirname "$0")/.." && pwd)
-build="$root/src-tauri/target/mirror-ffmpeg"
+build="${RSCRCPY_MIRROR_BUILD:-$root/src-tauri/target/mirror-ffmpeg}"
 revision=bfc1195a2bc9b3d88cd4d1fddfb23193a6ef08ee
 target=${RSCRCPY_TARGET_TRIPLE:-$(rustc -vV | sed -n 's/^host: //p')}
 case "$target" in

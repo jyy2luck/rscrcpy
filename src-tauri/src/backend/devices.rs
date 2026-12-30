@@ -333,8 +333,8 @@ impl Backend {
             if let Some(adb) = self.find_tool("adb", &settings.adb_path) {
                 command.env("ADB", adb);
             }
-            if scrcpy.parent() == Some(self.tools_dir.as_path()) {
-                command.env("SCRCPY_SERVER_PATH", self.tools_dir.join("scrcpy-server"));
+            if let Some(server) = self.bundled_server(&scrcpy) {
+                command.env("SCRCPY_SERVER_PATH", server);
             }
             if let Ok(bytes) = run_output(&mut command, Duration::from_secs(30)) {
                 for line in String::from_utf8_lossy(&bytes)

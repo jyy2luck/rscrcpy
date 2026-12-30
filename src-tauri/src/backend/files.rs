@@ -551,7 +551,7 @@ fn parse_entries(bytes: &[u8]) -> Result<Vec<FileEntry>> {
         return Err("设备文件列表格式无效。".into());
     }
     let mut entries = Vec::new();
-    for pair in fields[..fields.len() - 1].chunks_exact(2) {
+    for pair in fields[..fields.len() - 1].as_chunks::<2>().0 {
         let metadata = std::str::from_utf8(pair[0]).map_err(|e| e.to_string())?;
         let parts: Vec<_> = metadata.split_whitespace().collect();
         if parts.len() != 3 {

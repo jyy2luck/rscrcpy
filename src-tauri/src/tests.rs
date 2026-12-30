@@ -877,6 +877,7 @@ fn projection_icon_is_branded_with_bundled_and_custom_scrcpy() {
         settings
             .environment
             .insert("SCRCPY_SERVER_PATH".into(), "custom-server".into());
+        fixture.tool("scrcpy-server", "");
         if custom {
             let directory = fixture.root.join("custom tools");
             fs::create_dir(&directory).unwrap();

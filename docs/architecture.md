@@ -26,7 +26,9 @@ Rust Backend
 
 ## 运行时路径
 
-开发运行时使用当前可执行文件旁的 `tools/`。发布包需要将 adb、scrcpy、scrcpy-server 和 native mirror 一起放入对应平台的资源目录，并由构建流程复制到应用旁边。
+工具路径优先采用设置中指定的可执行文件，然后查找程序旁的 `tools/` 和 macOS 包内的 `Resources/tools/`。调试版本也会查找 `scripts/target/tools/`，最后从 PATH 查找系统工具。仅在发现配套服务文件时设置随包的 SCRCPY_SERVER_PATH。
+
+默认读取系统配置目录下 `app.rscrcpy.desktop/settings.json`。已用首版 CPUI 保存过配置的用户继续使用原生目录中的 settings.json。主题偏好保存在同目录的 `theme` 文件。
 
 ## 测试边界
 
