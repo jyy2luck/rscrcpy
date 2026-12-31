@@ -1,3 +1,4 @@
+mod about;
 mod apps;
 mod backend;
 mod controls;
@@ -17,6 +18,14 @@ use std::{
     thread,
     time::{Duration, Instant},
 };
+
+fn remember_scroll(ui: &mut Ui<'_>, table: cpui::Response, offset: &mut f32) {
+    if let Some(metrics) = ui.scroll_metrics(&table) {
+        *offset = metrics.offset;
+    } else if *offset > 0. {
+        ui.set_scroll_offset(&table, *offset);
+    }
+}
 
 type Result<T> = std::result::Result<T, String>;
 const INITIAL_SIZE: (u32, u32) = (1240, 860);
@@ -217,8 +226,8 @@ impl NativeApp {
 
     fn load_page(&mut self, ui: &Ui<'_>) {
         match self.page {
-            Page::Apps => self.load_apps(ui),
-            Page::Files => self.load_files(ui),
+            Page::Apps if !self.apps.loaded && self.apps.pending.is_none() => self.load_apps(ui),
+            Page::Files if self.files.needs_load() => self.load_files(ui),
             _ => {}
         }
     }
@@ -300,7 +309,10 @@ impl NativeApp {
 
     fn draw_navigation(&mut self, ui: &mut Ui<'_>) {
         let bar = ui.title_bar_insets();
-        let compact = ui.window_size().0 - bar.left - bar.right < 850.;
+        let controls = cfg!(windows);
+        let available =
+            ui.window_size().0 - bar.left - bar.right - if controls { 120. } else { 0. };
+        let compact = available < 890.;
         ui.row()
             .w_fill()
             .bg_surface()
@@ -308,16 +320,27 @@ impl NativeApp {
             .pl(bar.left + 12.)
             .pr(bar.right + 12.)
             .py(6)
-            .gap(8)
+            .gap(if compact { 3 } else { 8 })
             .drag_window()
             .children(|ui| {
-                let home = ui.button("Rscrcpy").ghost().icon(&self.icon);
                 let home = if compact {
-                    home.icon_only().tooltip("Rscrcpy")
+                    ui.button("Rscrcpy")
+                        .ghost()
+                        .icon(&self.icon)
+                        .icon_only()
+                        .tooltip("Rscrcpy")
+                        .clicked()
                 } else {
-                    home
+                    let (_, hit) = ui.row().gap(9).children_with_response(|ui| {
+                        ui.image(&self.icon).size(36, 36);
+                        ui.column().gap(0).children(|ui| {
+                            ui.title("Rscrcpy").text_size(17);
+                            ui.text("Android 工作空间").text_size(12).muted();
+                        });
+                    });
+                    hit.clicked()
                 };
-                if home.clicked() {
+                if home {
                     self.navigate(ui, Page::Devices);
                 }
                 let mut page = self.page;
@@ -339,6 +362,26 @@ impl NativeApp {
                     self.navigate(ui, page);
                 }
                 ui.spacer();
+                if ui
+                    .button("刷新")
+                    .icon(IconName::Refresh)
+                    .icon_only()
+                    .ghost()
+                    .tooltip("刷新设备列表")
+                    .loading(self.refreshing && self.initial)
+                    .clicked()
+                {
+                    self.refresh(ui);
+                }
+                if ui
+                    .button("连接设备")
+                    .icon(IconName::Plus)
+                    .primary()
+                    .when(compact, |button| button.icon_only().tooltip("连接设备"))
+                    .clicked()
+                {
+                    self.open_connect(ui);
+                }
                 if ui
                     .select(
                         &mut self.appearance,
@@ -365,55 +408,63 @@ impl NativeApp {
                         self.error = Some(e.to_string());
                     }
                 }
-                if ui
+                let tasks = ui
                     .button(format!("任务  {}", self.task_count()))
                     .icon(IconName::List)
                     .ghost()
-                    .clicked()
-                {
+                    .response();
+                self.tasks.task_button = tasks.rect();
+                if tasks.clicked() {
                     ui.open_dialog("tasks");
+                }
+                if controls {
+                    ui.row().gap(8).children(|ui| {
+                        if ui
+                            .button("最小化")
+                            .icon(IconName::Minus)
+                            .icon_only()
+                            .ghost()
+                            .tab_stop(false)
+                            .tooltip("最小化")
+                            .clicked()
+                        {
+                            ui.minimize_window();
+                        }
+                        let maximized = ui.window_maximized();
+                        let (label, icon) = if maximized {
+                            ("还原", IconName::WindowRestore)
+                        } else {
+                            ("最大化", IconName::WindowMaximize)
+                        };
+                        if ui
+                            .button(label)
+                            .icon(icon)
+                            .icon_only()
+                            .ghost()
+                            .tooltip(label)
+                            .tab_stop(false)
+                            .maximize_button()
+                            .clicked()
+                        {
+                            ui.set_window_maximized(!maximized);
+                        }
+                        if ui
+                            .button("关闭")
+                            .icon(IconName::Close)
+                            .icon_only()
+                            .ghost()
+                            .tab_stop(false)
+                            .tooltip("关闭")
+                            .clicked()
+                        {
+                            ui.request_close();
+                        }
+                    });
                 }
             });
     }
 
     fn draw_header(&mut self, ui: &mut Ui<'_>) {
-        let (title, help) = match self.page {
-            Page::Devices => (
-                "设备总览",
-                "所有连接，尽在一处。选择设备查看详情或开始工作。",
-            ),
-            Page::Apps => ("应用", "在当前设备上继续工作。"),
-            Page::Files => ("文件", "在当前设备上继续工作。"),
-            Page::Terminal => ("终端", "本机与设备会话集中管理，切换工具时保持连接。"),
-            Page::Settings => ("设置", "全局、设备与应用配置逐级继承，修改后自动保存。"),
-        };
-        ui.row().w_fill().gap(10).children(|ui| {
-            ui.column().w_fill().gap(4).children(|ui| {
-                ui.row().gap(12).children(|ui| {
-                    ui.title(title).text_size(26);
-                    if self.page == Page::Devices {
-                        ui.text(format!("{} 台设备", self.devices.len())).muted();
-                    }
-                });
-                ui.text(help).muted();
-            });
-            if ui
-                .button("刷新")
-                .icon(IconName::Refresh)
-                .loading(self.refreshing && self.initial)
-                .clicked()
-            {
-                self.refresh(ui);
-            }
-            if ui
-                .button("连接设备")
-                .icon(IconName::Plus)
-                .primary()
-                .clicked()
-            {
-                self.open_connect(ui);
-            }
-        });
         if let Some(e) = &self.refresh_error {
             ui.alert(e).danger();
         }
@@ -580,6 +631,7 @@ pub fn run() -> Result<()> {
         options("Rscrcpy")
             .size(INITIAL_SIZE.0, INITIAL_SIZE.1)
             .integrated_title_bar(true)
+            .decorations(!cfg!(windows))
             .min_size(780, 580)
             .icon(app.icon.clone())
             .appearance(app.appearance),

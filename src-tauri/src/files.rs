@@ -15,7 +15,9 @@ pub(super) struct FileBrowser {
     selected: BTreeSet<usize>,
     search: String,
     sort: Option<Sort>,
+    scroll: f32,
     loading: bool,
+    listed_path: Option<String>,
     busy: bool,
     error: Option<String>,
     clipboard: Option<(bool, Vec<String>)>,
@@ -79,6 +81,7 @@ impl FileBrowser {
             ..Default::default()
         };
         self.navigate("/sdcard").unwrap();
+        self.listed_path = Some(self.path().to_owned());
         for (name, kind, size) in [("Download", "directory", 0), ("notes.txt", "file", 1024)] {
             self.entries.push(FileEntry {
                 name: name.into(),
@@ -89,6 +92,10 @@ impl FileBrowser {
             });
         }
         self.filter();
+    }
+
+    pub(super) fn needs_load(&self) -> bool {
+        !self.loading && self.listed_path.is_none()
     }
 
     fn path(&self) -> &str {
@@ -215,10 +222,14 @@ impl NativeApp {
         let epoch = files.epoch;
         files.loading = true;
         files.error = None;
-        files.entries.clear();
-        files.visible.clear();
-        files.selected.clear();
         let path = files.path().to_owned();
+        if files.listed_path.as_ref() != Some(&path) {
+            files.listed_path = None;
+            files.scroll = 0.;
+            files.entries.clear();
+            files.visible.clear();
+            files.selected.clear();
+        }
         self.spawn(ui, move |backend| {
             UiEvent::Files(Event::Listed(epoch, backend.list_files(&serial, &path)))
         });
@@ -238,9 +249,11 @@ impl NativeApp {
                 files.loading = false;
                 match result {
                     Ok(entries) => {
+                        files.selected.clear();
                         files.entries = entries;
                         files.filter();
                         let path = files.path().to_owned();
+                        files.listed_path = Some(path.clone());
                         if !files.entries.is_empty()
                             && self
                                 .runtime
@@ -253,6 +266,7 @@ impl NativeApp {
                             self.remember_path(ui, path, None);
                         }
                     }
+                    Err(error) if files.listed_path.is_some() => self.error = Some(error),
                     Err(error) => files.error = Some(error),
                 }
             }
@@ -346,6 +360,7 @@ impl NativeApp {
     fn file_address(&mut self, ui: &mut Ui<'_>) {
         let files = &mut self.files;
         let mut target = None;
+        let mut refresh = false;
         let path = files.path().to_owned();
         let config = &self.runtime.config;
         let favorites = config.favorites.get(&files.serial);
@@ -385,7 +400,14 @@ impl NativeApp {
                 .aria_label("设备目录")
                 .w_fill()
                 .submitted();
-            if ui.button("打开").loading(files.loading).clicked() || enter {
+            refresh = ui
+                .button("刷新目录")
+                .icon(IconName::Refresh)
+                .icon_only()
+                .tooltip("刷新当前目录")
+                .loading(files.loading)
+                .clicked();
+            if ui.button("打开").clicked() || enter {
                 target = Some(files.address.clone());
             }
             let trigger = ui
@@ -441,7 +463,9 @@ impl NativeApp {
         if toggle {
             self.remember_path(ui, path, Some(!saved));
         }
-        if let Some(target) = target {
+        if refresh {
+            self.load_files(ui);
+        } else if let Some(target) = target {
             match self.files.navigate(&target) {
                 Ok(()) => self.load_files(ui),
                 Err(error) => self.error = Some(error),
@@ -624,6 +648,7 @@ impl NativeApp {
                     });
                 });
             });
+        remember_scroll(ui, table.response(), &mut files.scroll);
         if let Some((i, checked)) = check {
             if checked {
                 files.selected.insert(i);
@@ -954,9 +979,11 @@ impl NativeApp {
                     .children(|ui| self.file_toolbar(ui));
                 if let Some(error) = &self.files.error {
                     ui.alert(error).danger();
-                } else if self.files.loading {
-                    ui.spinner();
-                    ui.text("正在读取目录…").muted();
+                } else if self.files.loading && self.files.listed_path.is_none() {
+                    ui.column().fill().center().gap(8).children(|ui| {
+                        ui.spinner();
+                        ui.text("正在读取目录…").muted();
+                    });
                 } else if self.files.visible.is_empty() {
                     ui.empty(if offline {
                         "请选择已连接设备"
@@ -990,6 +1017,37 @@ impl NativeApp {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn directory_loading_is_centered_and_refresh_keeps_entries() {
+        let root = tempfile::tempdir().unwrap();
+        let mut app = ui_tests::fixture(root.path());
+        app.page = Page::Files;
+        app.files.loading = true;
+        let mut ctx = cpui::Context::new(options("Rscrcpy").themes.0);
+        let mut target = cpui::Offscreen::new(1140., 780., 1.).unwrap();
+        for _ in 0..3 {
+            ctx.frame(&mut target, &mut app);
+        }
+        assert!(ui_tests::visible(&ctx, "notes.txt"));
+        app.files.listed_path = None;
+        for _ in 0..3 {
+            ctx.frame(&mut target, &mut app);
+        }
+        let b = ctx
+            .accessibility()
+            .nodes
+            .iter()
+            .find_map(|(_, n)| {
+                (n.value() == Some("正在读取目录…"))
+                    .then(|| n.bounds())
+                    .flatten()
+            })
+            .unwrap();
+        assert!(((b.x0 + b.x1) / 2. - 570.).abs() < 4.);
+        assert!(b.y0 > 450. && b.y1 < 600.);
+        ui_tests::write_snapshot(&target, "loading");
+    }
 
     #[test]
     fn file_navigation_replaces_forward_history_and_keeps_names_local() {

@@ -25,6 +25,7 @@ pub(super) fn fixture(root: &Path) -> NativeApp {
     app.selected = Some(app.devices[0].serial.clone());
     app.fleet.inspected = app.selected.clone().unwrap();
     app.files.fixture_files("QA-PIXEL-8");
+    app.apps.loaded = true;
     app.apps.items = [
         ("设置", "com.android.settings"),
         ("相机", "com.android.camera"),
@@ -55,7 +56,9 @@ fn workspace_pages() {
             (Page::Settings, "settings"),
         ] {
             let mut ctx = Context::new(theme);
-            ctx.set_title_bar_insets(cpui::TitleBarInsets::new(78., 0., 28.));
+            if !cfg!(windows) {
+                ctx.set_title_bar_insets(cpui::TitleBarInsets::new(78., 0., 28.));
+            }
             app.page = page;
             app.last_refresh = Instant::now();
             for _ in 0..3 {
@@ -69,12 +72,26 @@ fn workspace_pages() {
                 Page::Settings => "配置范围",
             };
             assert!(visible(&ctx, label), "{label}");
+            assert!(!visible(&ctx, "设备总览"));
+            assert_eq!(
+                visible(&ctx, "当前设备"),
+                matches!(page, Page::Apps | Page::Files | Page::Terminal)
+            );
+            for action in ["刷新", "连接设备"] {
+                let bounds = ctx
+                    .accessibility()
+                    .nodes
+                    .iter()
+                    .find_map(|(_, n)| (n.label() == Some(action)).then(|| n.bounds()).flatten())
+                    .unwrap();
+                assert!(bounds.y1 <= 56. && bounds.x1 <= width as f64);
+            }
             write_snapshot(&target, name);
         }
     }
 }
 
-fn write_snapshot(target: &Offscreen, name: &str) {
+pub(super) fn write_snapshot(target: &Offscreen, name: &str) {
     if let Some(dir) = env::var_os("RSCRCPY_UI_SNAPSHOTS") {
         let snapshot = target.snapshot();
         let (width, height) = (snapshot.width, snapshot.height);
@@ -90,11 +107,11 @@ fn write_snapshot(target: &Offscreen, name: &str) {
     }
 }
 
-fn visible(ctx: &Context, label: &str) -> bool {
+pub(super) fn visible(ctx: &Context, label: &str) -> bool {
     ctx.accessibility()
         .nodes
         .iter()
-        .any(|(_, n)| n.label() == Some(label))
+        .any(|(_, n)| n.label() == Some(label) || n.value() == Some(label))
 }
 
 pub(super) fn click(app: &mut NativeApp, ctx: &mut Context, target: &mut Offscreen, label: &str) {
@@ -124,6 +141,34 @@ fn click_point(
     for _ in 0..3 {
         ctx.frame(target, app);
     }
+}
+
+#[test]
+fn revisiting_tabs_keeps_loaded_lists() {
+    let root = tempfile::tempdir().unwrap();
+    let mut app = fixture(root.path());
+    let mut ctx = Context::new(options("Rscrcpy").themes.0);
+    let mut target = Offscreen::new(1140., 780., 1.).unwrap();
+    for _ in 0..3 {
+        ctx.frame(&mut target, &mut app);
+    }
+    assert!(visible(&ctx, "Android 工作空间"));
+    if cfg!(windows) {
+        assert!(visible(&ctx, "最大化"));
+    }
+    write_snapshot(&target, "navigation");
+    for _ in 0..2 {
+        click(&mut app, &mut ctx, &mut target, "应用");
+        assert!(app.apps.pending.is_none());
+        assert!(visible(&ctx, "相机"));
+        click(&mut app, &mut ctx, &mut target, "文件");
+        assert!(visible(&ctx, "notes.txt"));
+        assert!(visible(&ctx, "刷新目录"));
+    }
+    app.apps.items.clear();
+    click(&mut app, &mut ctx, &mut target, "应用");
+    assert!(app.apps.pending.is_none());
+    assert!(visible(&ctx, "没有匹配的应用"));
 }
 
 #[test]
@@ -265,4 +310,41 @@ fn initial_window_fits_offline_inspector_and_scrolls_device_list_as_one() {
     write_snapshot(&target, "scroll");
     assert!(bounds(&ctx, "设备状态筛选").y0 < top);
     assert_eq!(bounds(&ctx, "删除历史／迁移配置"), bottom);
+}
+
+#[test]
+fn about_expands_offline_licenses() {
+    let root = tempfile::tempdir().unwrap();
+    let mut app = fixture(root.path());
+    app.page = Page::Settings;
+    let (light, dark) = options("Rscrcpy").themes;
+    for (w, h, mut theme) in [(1140, 820, light), (780, 580, dark)] {
+        theme.motion = 0.;
+        let mut ctx = Context::new(theme);
+        let mut target = Offscreen::new(w as f32, h as f32, 1.).unwrap();
+        for _ in 0..3 {
+            ctx.frame(&mut target, &mut app);
+        }
+        click(&mut app, &mut ctx, &mut target, "关于");
+        assert!(visible(&ctx, "开源许可与致谢"));
+        assert!(!visible(&ctx, "复制全文"));
+        write_snapshot(&target, "about");
+        let label = "Rscrcpy · Apache-2.0";
+        click(&mut app, &mut ctx, &mut target, label);
+        assert!(visible(&ctx, "复制全文"));
+        write_snapshot(&target, "license");
+        click(&mut app, &mut ctx, &mut target, label);
+        assert!(!visible(&ctx, "复制全文"));
+        if w == 1140 && cfg!(windows) {
+            click(
+                &mut app,
+                &mut ctx,
+                &mut target,
+                "Android Platform-Tools · 第三方声明",
+            );
+            assert!(visible(&ctx, "Android used by:"));
+        }
+        click(&mut app, &mut ctx, &mut target, "画面");
+        assert!(visible(&ctx, "最大尺寸"));
+    }
 }

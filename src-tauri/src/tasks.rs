@@ -3,10 +3,14 @@ use backend::{RecordingRequest, TransferEvent};
 use cpui::{FileDialog, FileDialogOutcome};
 use std::collections::{HashMap, HashSet, VecDeque};
 
+cpui::actions! { enum TaskAction { Open="open-tasks" } }
 cpui::actions! { enum Saved { Recording="reveal-recording", Screenshot="open-screenshot-folder" } }
 
 #[derive(Default)]
 pub(super) struct Tasks {
+    pub(super) install_button: cpui::Rect,
+    pub(super) task_button: cpui::Rect,
+    flight: Option<Instant>,
     transfers: Vec<TransferEvent>,
     running: HashMap<String, (String, String)>,
     queue: VecDeque<TransferRequest>,
@@ -163,6 +167,7 @@ impl NativeApp {
                         .map(|p| p.to_string_lossy().into_owned())
                         .collect();
                     if key == "apk" {
+                        let before = self.task_count();
                         for serial in serials {
                             self.transfer(
                                 ui,
@@ -174,6 +179,32 @@ impl NativeApp {
                                     overwrite: false,
                                 },
                             );
+                        }
+                        let accepted = self.task_count().saturating_sub(before);
+                        if accepted > 0 {
+                            let name = if paths.len() == 1 {
+                                paths[0]
+                                    .file_name()
+                                    .unwrap_or_default()
+                                    .to_string_lossy()
+                                    .into_owned()
+                            } else {
+                                format!("{} 个 APK", paths.len())
+                            };
+                            if ui.window() == Window::MAIN {
+                                ui.toast("已发起安装")
+                                    .description(format!("{name} · {accepted} 台设备"))
+                                    .duration(Duration::from_secs(3))
+                                    .action("查看任务", TaskAction::Open);
+                                if self.page == Page::Apps
+                                    && ui.theme().motion_enabled(cpui::MotionEffect::Feedback)
+                                {
+                                    self.tasks.flight = Some(Instant::now());
+                                    ui.request_repaint();
+                                }
+                            } else {
+                                ui.toast("已发起安装").description(name);
+                            }
                         }
                     } else {
                         self.tasks.upload = Some((serials, sources, "/sdcard/Download".into()));
@@ -302,10 +333,12 @@ impl NativeApp {
                 if !matches!(e.status.as_str(), "scanning" | "running") {
                     if let Some((serial, direction)) = self.tasks.running.remove(&e.id) {
                         if self.selected.as_ref() == Some(&serial) {
-                            if self.page == Page::Files && direction == "upload" {
+                            if direction == "upload" && !self.files.needs_load() {
                                 self.load_files(ui);
                             }
-                            if self.page == Page::Apps && direction == "install" {
+                            if direction == "install"
+                                && (self.apps.loaded || self.apps.pending.is_some())
+                            {
                                 self.load_apps(ui);
                             }
                         }
@@ -334,6 +367,28 @@ impl NativeApp {
     }
 
     pub(super) fn draw_tasks(&mut self, ui: &mut Ui<'_>) {
+        if ui.action(TaskAction::Open) {
+            ui.open_dialog("tasks");
+        }
+        if let Some(start) = self.tasks.flight {
+            let t = start.elapsed().as_secs_f32() / 0.46;
+            let from = self.tasks.install_button;
+            let to = self.tasks.task_button;
+            if t < 1. && from.w > 0. && to.w > 0. {
+                let x = (from.x + from.w / 2.) * (1. - t) + (to.x + to.w / 2.) * t;
+                let y =
+                    (from.y + from.h / 2.) * (1. - t).powi(2) + (to.y + to.h / 2.) * (2. - t) * t;
+                let size = 26. - 12. * t;
+                let color = ui.theme().accent;
+                ui.overlay(cpui::Place::At(x - size / 2., y - size / 2.))
+                    .children(|ui| {
+                        ui.icon(IconName::Package).size(size).text_color(color);
+                    });
+                ui.request_repaint();
+            } else {
+                self.tasks.flight = None;
+            }
+        }
         if ui.action(Saved::Recording) {
             self.reveal_recording(&self.tasks.recording.clone());
         }
@@ -447,6 +502,55 @@ impl NativeApp {
                 });
             });
     }
+}
+
+#[test]
+fn queued_apk_shows_feedback_only_after_selection() {
+    let root = tempfile::tempdir().unwrap();
+    let mut app = ui_tests::fixture(root.path());
+    app.page = Page::Apps;
+    // Keep the transfer queued so this test never invokes adb.
+    app.runtime.settings.concurrency = 1;
+    app.tasks.running.insert("busy".into(), Default::default());
+    let mut ctx = cpui::Context::new(
+        options("Rscrcpy")
+            .themes
+            .0
+            .with_motion_effect(cpui::MotionEffect::Popup, false),
+    );
+    let mut target = cpui::Offscreen::new(1140., 780., 1.).unwrap();
+    for _ in 0..3 {
+        ctx.frame(&mut target, &mut app);
+    }
+    for chosen in [false, true] {
+        let b = app.tasks.install_button;
+        let point = Some((b.x + b.w / 2., b.y + b.h / 2.));
+        ctx.input.pointer = point;
+        ctx.input.pressed = true;
+        ctx.input.down = true;
+        ctx.frame(&mut target, &mut app);
+        ctx.input.pointer = point;
+        ctx.input.down = false;
+        ctx.input.released = true;
+        let (id, _) = ctx.frame(&mut target, &mut app).file_dialog.unwrap();
+        ctx.input.file_dialog = Some((
+            id,
+            if chosen {
+                vec!["demo.apk".into()]
+            } else {
+                vec![]
+            },
+        ));
+        ctx.frame(&mut target, &mut app);
+        assert_eq!(app.tasks.queue.len(), usize::from(chosen));
+        assert_eq!(app.tasks.flight.is_some(), chosen);
+    }
+    app.tasks.flight = Some(Instant::now() - Duration::from_millis(150));
+    ctx.frame(&mut target, &mut app);
+    assert!(ui_tests::visible(&ctx, "查看任务"));
+    ui_tests::write_snapshot(&target, "install");
+    ui_tests::click(&mut app, &mut ctx, &mut target, "查看任务");
+    assert!(ui_tests::visible(&ctx, "任务中心"));
 }
 
 #[test]

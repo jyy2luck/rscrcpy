@@ -425,7 +425,7 @@ impl NativeApp {
                     TableColumn::new("操作").w(110),
                 ]);
                 // CPUI 表头占一行，边框和分隔线共 3px。只让外层滚动。
-                let row_height = 90.;
+                let row_height = if compact { 68. } else { 52. };
                 let response = ui
                     .table(&columns, rows.len())
                     .row_height(row_height)
@@ -452,7 +452,7 @@ impl NativeApp {
                                 if !compact {
                                     ui.icon(IconName::Smartphone).size(26);
                                 }
-                                ui.column().w_fill().gap(3).children(|ui| {
+                                ui.column().w_fill().gap(0).children(|ui| {
                                     ui.row().w_fill().gap(3).children(|ui| {
                                         if ui
                                             .text(d.name())

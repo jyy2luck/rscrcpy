@@ -76,7 +76,7 @@ fn download(base: &str, name: &str, hash: &str) -> Result<PathBuf> {
         }
     }
     fs::create_dir_all(&cache)?;
-    let tmp = tempfile::NamedTempFile::new_in(&cache)?;
+    let tmp = tempfile::NamedTempFile::new_in(&cache)?.into_temp_path();
     run(Command::new("curl")
         .args([
             "-fL",
@@ -88,9 +88,9 @@ fn download(base: &str, name: &str, hash: &str) -> Result<PathBuf> {
             "=https",
             "-o",
         ])
-        .arg(tmp.path())
+        .arg(&tmp)
         .arg(format!("{base}/{name}")))?;
-    if digest(tmp.path())? != hash {
+    if digest(&tmp)? != hash {
         return Err(format!("{name} 的 SHA-256 校验失败").into());
     }
     tmp.persist(&file)?;
@@ -315,8 +315,18 @@ fn package(
     };
     fs::create_dir_all(&bin)?;
     fs::create_dir_all(&resources)?;
+    // Omit only the exact scrcpy license embedded in About.
+    for name in ["LICENSE", "LICENSE.txt"] {
+        let path = tools.join(name);
+        if path.is_file()
+            && fs::read_to_string(&path)?
+                .lines()
+                .eq(include_str!("../licenses/scrcpy.txt").lines())
+        {
+            fs::remove_file(path)?;
+        }
+    }
     fs::rename(tools, resources.join("tools"))?;
-    fs::copy("LICENSE", resources.join("LICENSE"))?;
     let ext = if target == "win" { ".exe" } else { "" };
     let executable = format!("rscrcpy{ext}");
     fs::copy(build.join(&executable), bin.join(&executable))?;
@@ -337,10 +347,6 @@ fn package(
             ] {
                 fs::copy(ffmpeg.join("lib").join(name), libs.join(name))?;
             }
-            fs::copy(
-                ffmpeg.join("COPYING.LGPLv2.1"),
-                resources.join("COPYING.LGPLv2.1"),
-            )?;
             let viewer = bin.join(mirror);
             if !output(Command::new("otool").arg("-l").arg(&viewer))?
                 .contains("@executable_path/../Frameworks")
@@ -442,6 +448,9 @@ fn main() -> Result<()> {
         assert!(platform("aarch64-pc-windows-msvc").is_err());
         assert!(platform("x86_64-unknown-freebsd").is_err());
         let tools = prepare("win", work.path())?;
+        assert!(fs::read_to_string(tools.join("LICENSE.txt"))?
+            .lines()
+            .eq(include_str!("../licenses/scrcpy.txt").lines()));
         let old = fs::read(work.path().join("scrcpy-win64-v4.1/scrcpy.exe"))?;
         let new = fs::read(tools.join("scrcpy.exe"))?;
         let before = Image::parse(old.as_slice())?;

@@ -6,7 +6,9 @@ use cpui::TableColumn;
 pub(super) struct Apps {
     pub(super) items: Vec<AndroidApp>,
     search: String,
-    pending: Option<Arc<()>>,
+    scroll: f32,
+    pub(super) loaded: bool,
+    pub(super) pending: Option<Arc<()>>,
     launching: Option<String>,
     edit_key: String,
     json: String,
@@ -37,7 +39,6 @@ impl NativeApp {
         };
         let token = Arc::new(());
         self.apps.pending = Some(token.clone());
-        self.apps.items.clear();
         self.spawn(ui, move |b| {
             UiEvent::Apps(Event::Loaded(token, b.list_apps(&serial)))
         });
@@ -56,7 +57,10 @@ impl NativeApp {
                 }
                 self.apps.pending = None;
                 match result {
-                    Ok(list) => self.apps.items = list,
+                    Ok(list) => {
+                        self.apps.items = list;
+                        self.apps.loaded = true;
+                    }
                     Err(e) => self.error = Some(e),
                 }
             }
@@ -98,7 +102,9 @@ impl NativeApp {
                     .aria_label("搜索应用")
                     .placeholder("搜索应用名称、包名或用户");
                 ui.spacer();
-                if ui.button("安装 APK").disabled(serial.is_empty()).clicked() {
+                let install = ui.button("安装 APK").disabled(serial.is_empty()).response();
+                self.tasks.install_button = install.rect();
+                if install.clicked() {
                     self.pick_sources(ui, vec![serial.clone()], true);
                 }
                 if ui
@@ -120,7 +126,7 @@ impl NativeApp {
                 .collect();
             if indices.is_empty() {
                 ui.column().fill().center().children(|ui| {
-                    if self.apps.pending.is_some() {
+                    if !self.apps.loaded && self.apps.pending.is_some() {
                         ui.spinner();
                         ui.text("正在读取应用…");
                     } else {
@@ -142,7 +148,8 @@ impl NativeApp {
                 TableColumn::new("独立窗口方向").w(126),
                 TableColumn::new("操作").w(334),
             ]);
-            ui.table(&cols, indices.len())
+            let table = ui
+                .table(&cols, indices.len())
                 .row_height(72)
                 .h_fill()
                 .show(|row, i| {
@@ -240,6 +247,7 @@ impl NativeApp {
                         });
                     });
                 });
+            remember_scroll(ui, table.response(), &mut self.apps.scroll);
         });
         if self.apps.edit_key.is_empty() {
             ui.close_dialog("app-json");

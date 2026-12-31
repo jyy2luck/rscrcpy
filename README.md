@@ -65,3 +65,5 @@ cargo run --manifest-path scripts/Cargo.toml -- --package
 ## 许可
 
 Apache-2.0。Rscrcpy 基于 Escrcpy 的功能范围进行 Rust 重构，设备协议与投屏能力依赖 adb 和 scrcpy。
+
+在「设置 → 关于 → 开源许可与致谢」中点击组件名，可离线查看和复制许可全文。原文来自 [LICENSE](LICENSE)、[第三方声明](THIRD_PARTY_NOTICES.md) 和 [licenses](licenses/)。升级随包工具时，请同步更新对应版本的声明和各平台的 Android Platform-Tools 许可。

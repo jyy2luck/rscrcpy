@@ -636,6 +636,32 @@ impl NativeApp {
             .children(|ui| self.scope_controls(ui));
         self.settings_dialogs(ui);
         let prefs = &mut self.preferences;
+        let global = prefs.serial.is_none();
+        let narrow = ui.available_width() < 840.;
+        let groups: Vec<_> = GROUPS
+            .iter()
+            .enumerate()
+            .skip(usize::from(!global))
+            .map(|(i, &(label, _))| {
+                let short = match label {
+                    "连接与控制" => "连接",
+                    "投屏窗口" => "窗口",
+                    "应用独立显示器" => "独立显示",
+                    "文件与工具" => "工具",
+                    "高级参数" => "高级",
+                    _ => label,
+                };
+                (i, if narrow { short } else { label })
+            })
+            .chain([(GROUPS.len(), "关于")])
+            .collect();
+        ui.tabs(&mut prefs.group, &groups)
+            .line()
+            .aria_label("设置分组");
+        if prefs.group == GROUPS.len() {
+            self.draw_about(ui);
+            return;
+        }
         if prefs.form.is_none() {
             match Form::load(
                 &self.backend,
@@ -650,16 +676,6 @@ impl NativeApp {
                 }
             }
         }
-        let global = prefs.serial.is_none();
-        let groups: Vec<_> = GROUPS
-            .iter()
-            .enumerate()
-            .skip(usize::from(!global))
-            .map(|(i, (label, _))| (i, *label))
-            .collect();
-        ui.tabs(&mut prefs.group, &groups)
-            .line()
-            .aria_label("设置分组");
         let form = prefs.form.as_mut().unwrap();
         let mut changed = false;
         ui.key((&prefs.serial, &prefs.app, prefs.group), |ui| {
