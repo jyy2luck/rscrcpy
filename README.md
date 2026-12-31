@@ -1,69 +1,110 @@
-<img src="src-tauri/icons/icon.png" alt="Rscrcpy 图标" width="108" height="108">
-
 # Rscrcpy
 
-Rscrcpy 是一个使用 **Rust + CPUI** 构建的 Android 设备工作空间。它通过 adb 和 scrcpy 完成设备连接、投屏、录屏、应用管理、文件操作和终端会话。CPUI 负责原生桌面窗口和界面渲染，不依赖浏览器、JavaScript 或 WebView。
+**轻量、快捷、功能丰富的 Android 设备管理工具。**
 
-## 工作空间
+在电脑上轻松操控你的 Android 设备。从无线连接、高清投屏到应用管理、文件传输，日常所需，一个工具就够了。
 
-- 设备总览支持状态与连接方式筛选、备注、屏幕预览、独立配置、历史迁移及批量操作。
-- 连接窗口提供 USB 指引、手动连接、配对码与二维码配对。可以发现同一网络中的无线调试服务。
-- 投屏支持单独停止窗口。设备检查器和浮动控制栏共享快捷操作与排序。
-- 应用页支持安装 APK、在手机打开、独立窗口、窗口方向和应用配置。
-- 文件页支持导航、收藏、拖入上传、下载、复制移动、文件预览与文本编辑。覆盖和删除前会确认。
-- 本机和设备终端支持多个会话，切换页面时保留连接。
-- 设置支持全局、设备、应用三级继承、自动保存、导入导出和重置。
-- 任务中心显示录屏、传输和安装进度，可取消传输和定位已保存的录屏。
+支持 macOS、Windows 和 Linux。
 
-## 开发环境
+## ✨ 为什么选择 Rscrcpy？
 
-- Rust 1.89 或更新版本
-- CPUI 0.4.3
-- macOS 13、Windows 10、Linux glibc 2.28 或更新版本
-- adb 和 scrcpy。发布包会随应用提供对应工具
+### 🍃 更轻量
 
-## 运行
+采用 Rust 与原生图形界面构建，摆脱浏览器内核的负担，让工具回归轻巧。
 
-使用系统已有的 adb 和 scrcpy 时可直接执行第二条命令。第一条命令为本机准备配套工具，校验下载文件后写入 `scripts/target/tools`。
+- 原生桌面体验，无需 WebView
+- 精简运行依赖，减少额外资源开销
+- 简洁直观的界面，专注于设备本身
 
-```bash
-cargo run --manifest-path scripts/Cargo.toml
-cargo run --manifest-path src-tauri/Cargo.toml
-```
+### ⚡ 更快捷
 
-设备连接后，应用会自动刷新设备列表。点击设备后可以进入应用、文件、终端和设置页面。
+减少重复操作，让连接设备和使用设备一样简单。
 
-## 测试
+- 自动发现设备，快速建立连接
+- 支持 USB 和无线连接，扫码即可配对
+- 常用操作触手可及，支持自定义排序
+- 自动保存配置，记住每台设备的使用习惯
 
-```bash
-cargo fmt --manifest-path src-tauri/Cargo.toml --check
-cargo test --manifest-path src-tauri/Cargo.toml --lib
-cargo check --manifest-path src-tauri/Cargo.toml --all-targets
-```
+### 🧰 更全能
 
-真机工作区测试需要设置 `ESCRCPY_SMOKE_SERIAL`、`ESCRCPY_SMOKE_TOOLS` 和相关测试资源，并显式运行被忽略的测试。
+从日常使用到开发调试，将常用的 Android 工具整合在一起，告别多个工具之间的频繁切换。
 
-## 打包
+## 🚀 功能一览
 
-```sh
-cargo run --manifest-path scripts/Cargo.toml -- --self-test
-cargo run --manifest-path scripts/Cargo.toml -- --package
-```
+### 🖥️ 投屏与控制
 
-打包命令构建发布版本并生成 `scripts/target/dist/<平台>/`。默认使用 scrcpy 投屏，需包含可选 Rust 投屏程序时追加 `--native-mirror`。跨平台构建通过 `RSCRCPY_TARGET_TRIPLE` 指定已安装工具链的目标。构建脚本调用系统下载、校验和解压工具。
+在电脑上使用你的手机，享受大屏带来的便利。
 
-界面核对方式、组件选择和当前差异见 [CPUI 迁移核对表](docs/cpui-migration.md)。
+- 实时投屏，键鼠操控
+- 多设备独立投屏
+- 应用独立窗口运行
+- 浮动快捷控制栏
+- 屏幕录制与录制管理
 
-## 目录
+### 📱 设备管理
 
-- `src-tauri/src/lib.rs` CPUI 应用入口和页面状态
-- `src-tauri/src/backend.rs` 设备、进程、配置和文件服务
-- `src-tauri/src/backend/` 设备、文件、录屏和终端实现
-- `src-tauri/src/native_mirror/` Rust 投屏窗口
-- `design-demos/` 设计探索和历史原型
+无论是一台手机，还是数十台设备，都能集中管理。
 
-## 许可
+- USB 与无线连接
+- 无线设备自动发现
+- 二维码与配对码连接
+- 设备备注与屏幕预览
+- 设备筛选与批量操作
+- 每台设备独立配置
 
-Apache-2.0。Rscrcpy 基于 Escrcpy 的功能范围进行 Rust 重构，设备协议与投屏能力依赖 adb 和 scrcpy。
+### 📦 应用管理
 
-在「设置 → 关于 → 开源许可与致谢」中点击组件名，可离线查看和复制许可全文。原文来自 [LICENSE](LICENSE)、[第三方声明](THIRD_PARTY_NOTICES.md) 和 [licenses](licenses/)。升级随包工具时，请同步更新对应版本的声明和各平台的 Android Platform-Tools 许可。
+直接在电脑上管理和使用手机应用。
+
+- APK 安装
+- 应用列表浏览
+- 快捷启动应用
+- 独立窗口打开应用
+- 自定义应用窗口方向与配置
+
+### 📁 文件管理
+
+像使用电脑文件管理器一样管理手机文件。
+
+- 拖拽上传与文件下载
+- 文件复制、移动与删除
+- 文件预览与文本编辑
+- 常用目录收藏
+- 实时查看传输进度
+
+### 💻 内置终端
+
+为开发者和进阶用户提供更便捷的调试体验。
+
+- 设备 Shell 与本机终端
+- 多终端会话
+- 切换页面时保持会话连接
+
+### ⚙️ 个性化配置
+
+一次设置，按需生效。
+
+- 全局、设备、应用三级配置
+- 配置自动保存与继承
+- 配置导入与导出
+- 自定义常用快捷操作
+
+## 🎯 适合每一个 Android 用户
+
+| 使用场景 | 你可以做什么 |
+|---|---|
+| 日常办公 | 在电脑上操作手机，减少来回切换 |
+| 文件传输 | 拖拽文件，快速完成手机与电脑之间的传输 |
+| 应用开发 | 安装应用、运行调试、执行终端命令 |
+| 多机管理 | 集中查看设备状态，批量执行操作 |
+| 演示教学 | 将手机画面投至电脑，录制操作过程 |
+
+---
+
+<div align="center">
+
+**让 Android 设备管理更轻松。**
+
+轻量于体积，快捷于操作，丰富于功能。
+
+</div>
