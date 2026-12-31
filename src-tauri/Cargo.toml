@@ -1,6 +1,6 @@
 [package]
 name = "rscrcpy"
-version = "0.1.1"
+version = "0.1.2"
 description = "Android device manager powered by Rust and scrcpy"
 edition = "2021"
 license = "Apache-2.0"
