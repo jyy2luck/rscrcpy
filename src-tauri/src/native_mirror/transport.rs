@@ -7,7 +7,7 @@ use std::sync::atomic::{AtomicBool, Ordering};
 use std::thread;
 use std::time::{Duration, Instant, SystemTime};
 
-const SERVER_VERSION: &str = "4.1";
+const SERVER_VERSION: &str = "5.2";
 const SOCKET_POLL: Duration = Duration::from_millis(200);
 const STARTUP_TIMEOUT: Duration = Duration::from_secs(10);
 

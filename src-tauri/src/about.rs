@@ -5,12 +5,12 @@ const NOTICES: &[(&str, &str, &str)] = &[
     ("Rscrcpy · Apache-2.0", REPO, include_str!("../../LICENSE")),
     (
         "scrcpy · Apache-2.0",
-        "https://github.com/Genymobile/scrcpy/tree/v4.1",
+        "https://github.com/Genymobile/scrcpy/tree/v5.2",
         include_str!("../../licenses/scrcpy.txt"),
     ),
     (
         "FFmpeg 与 libusb · LGPL-2.1-or-later",
-        "https://github.com/Genymobile/scrcpy/tree/v4.1/app/deps",
+        "https://github.com/Genymobile/scrcpy/tree/v5.2/app/deps",
         include_str!("../../licenses/COPYING.LGPLv2.1"),
     ),
     #[cfg(any(

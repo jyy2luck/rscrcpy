@@ -10,7 +10,7 @@ use std::{
 use zerocopy::IntoBytes;
 
 type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
-const BASE: &str = "https://github.com/Genymobile/scrcpy/releases/download/v4.1";
+const BASE: &str = "https://github.com/Genymobile/scrcpy/releases/download/v5.2";
 const OUT: &str = "scripts/target";
 const ICONS: &str = "src-tauri/icons";
 
@@ -147,9 +147,9 @@ fn prepare(target: &str, work: &Path) -> Result<PathBuf> {
             || output(Command::new("scrcpy").arg("--version"))?
                 .split_whitespace()
                 .nth(1)
-                != Some("4.1")
+                != Some("5.2")
         {
-            return Err("请在安装了 adb 和 scrcpy 4.1 的 Linux ARM64 主机上准备工具".into());
+            return Err("请在安装了 adb 和 scrcpy 5.2 的 Linux ARM64 主机上准备工具".into());
         }
         for tool in ["adb", "scrcpy"] {
             let source = output(Command::new("sh").args(["-c", "command -v \"$1\"", "sh", tool]))?;
@@ -158,14 +158,14 @@ fn prepare(target: &str, work: &Path) -> Result<PathBuf> {
         fs::copy(
             download(
                 BASE,
-                "scrcpy-server-v4.1",
-                "deacb991ed2509715160ffdc7907e47b4160eb30d1566217e9047fd5b8850cae",
+                "scrcpy-server-v5.2",
+                "24c077cb675b72adfa759e9d46a561585201a999fba172e196de85c71aae7e56",
             )?,
             tools.join("scrcpy-server"),
         )?;
         fs::copy(
             download(
-                "https://raw.githubusercontent.com/Genymobile/scrcpy/v4.1/app/data",
+                "https://raw.githubusercontent.com/Genymobile/scrcpy/v5.2/app/data",
                 "disconnected.png",
                 "e394873cd3e2cc3ab0cca6212b10ed2a8a0fad11a05675c8a9fa6f26f3ae12c0",
             )?,
@@ -174,20 +174,20 @@ fn prepare(target: &str, work: &Path) -> Result<PathBuf> {
     } else {
         let (name, hash) = match target {
             "mac-arm64" => (
-                "scrcpy-macos-aarch64-v4.1.tar.gz",
-                "20fd47c9014dd5e0fa77091f3cb7adbda8445a360c4584aeaa0150b5b3988ff3",
+                "scrcpy-macos-aarch64-v5.2.tar.gz",
+                "d17e8898825532316eb8b15fb1cd2a2c23059d621b1d5ff5918469c7b2ecf454",
             ),
             "mac-x64" => (
-                "scrcpy-macos-x86_64-v4.1.tar.gz",
-                "ee2a7223bc8dbdc4f482db1134bcf441178dafb833492b71ca4c22090c58ce72",
+                "scrcpy-macos-x86_64-v5.2.tar.gz",
+                "52abe47b42f851d0514c123fee6973e7973603a4f9fa61edadc77aac710daecc",
             ),
             "linux-x64" => (
-                "scrcpy-linux-x86_64-v4.1.tar.gz",
-                "ad56ae8bfeedf41e824945c11dbf55fcb092b3e615b9b486f48a50e30d389635",
+                "scrcpy-linux-x86_64-v5.2.tar.gz",
+                "b5a13b73dd82d39dd2816b68e28c2f1ef8944d116b29b21b7f0ffd4cda174a9d",
             ),
             "win" => (
-                "scrcpy-win64-v4.1.zip",
-                "5b12172b3264b2889f4583ee64752ce832e29bc8b1089dca81093459697165db",
+                "scrcpy-win64-v5.2.zip",
+                "f5f70ed1f7fa09577f1b6d79743623bfd52f325c5e4d3c37eec6771d8234e0fa",
             ),
             _ => return Err("没有此平台的官方工具".into()),
         };
@@ -451,7 +451,7 @@ fn main() -> Result<()> {
         assert!(fs::read_to_string(tools.join("LICENSE.txt"))?
             .lines()
             .eq(include_str!("../licenses/scrcpy.txt").lines()));
-        let old = fs::read(work.path().join("scrcpy-win64-v4.1/scrcpy.exe"))?;
+        let old = fs::read(work.path().join("scrcpy-win64-v5.2/scrcpy.exe"))?;
         let new = fs::read(tools.join("scrcpy.exe"))?;
         let before = Image::parse(old.as_slice())?;
         let after = Image::parse(new.as_slice())?;
