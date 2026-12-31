@@ -1,6 +1,6 @@
 use super::*;
 
-const REPO: &str = "https://github.com/jyy2luck/rscrcpy";
+pub(super) const REPO: &str = "https://github.com/jyy2luck/rscrcpy";
 const NOTICES: &[(&str, &str, &str)] = &[
     ("Rscrcpy · Apache-2.0", REPO, include_str!("../../LICENSE")),
     (

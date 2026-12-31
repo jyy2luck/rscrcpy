@@ -7,7 +7,9 @@ mod files;
 mod settings;
 mod tasks;
 mod terminal;
+mod update;
 mod wireless;
+use update::Update;
 
 use backend::{Backend, Device, RecordingInfo, SessionInfo, TransferRequest};
 use cpui::{App, Appearance, Bitmap, Color, IconName, Options, Theme, Tone, Ui, Window};
@@ -33,6 +35,9 @@ const APP_ID: &str = "app.rscrcpy.desktop";
 const INTERVAL: Duration = Duration::from_secs(3);
 
 enum UiEvent {
+    Checked(Result<Option<String>>),
+    Progress(String),
+    Downloaded(String, Result<update::Package>),
     Refresh(
         Result<Vec<Device>>,
         Result<Vec<SessionInfo>>,
@@ -137,6 +142,7 @@ impl Device {
 }
 
 struct NativeApp {
+    update: Update,
     backend: Arc<Backend>,
     runtime: backend::Bootstrap,
     icon: Bitmap,
@@ -179,6 +185,11 @@ impl NativeApp {
             };
         let (sender, results) = mpsc::channel();
         Ok(Self {
+            update: if cfg!(test) {
+                Update::Idle
+            } else {
+                Update::Start
+            },
             backend,
             runtime,
             appearance,
@@ -287,6 +298,26 @@ impl NativeApp {
                         Err(e) => errors.push(e),
                     }
                     self.refresh_error = (!errors.is_empty()).then(|| errors.join("\n"));
+                }
+                UiEvent::Checked(result) => {
+                    let manual = matches!(self.update, Update::Checking(true));
+                    self.update = Update::Idle;
+                    match result {
+                        Ok(Some(tag)) => self.update = Update::Available(tag),
+                        Ok(None) if manual => self.notice = Some("没有更新的正式版本".into()),
+                        Err(e) if manual => self.error = Some(format!("检查更新失败：{e}")),
+                        _ => {}
+                    }
+                }
+                UiEvent::Progress(label) => self.update = Update::Downloading(label),
+                UiEvent::Downloaded(tag, result) => {
+                    self.update = match result {
+                        Ok(package) => Update::Ready(tag, package),
+                        Err(e) => {
+                            self.error = Some(format!("下载更新失败：{e}"));
+                            Update::Available(tag)
+                        }
+                    }
                 }
                 UiEvent::Operation(result) => {
                     match result {
@@ -543,9 +574,8 @@ impl NativeApp {
                         self.session_strip(ui);
                     }
                     ui.row().w_fill().gap(10).children(|ui| {
-                        ui.text(format!("每 3 秒检测设备状态     v{}", self.runtime.version))
-                            .muted()
-                            .text_size(12);
+                        ui.text("每 3 秒检测设备状态").muted().text_size(12);
+                        self.update_status(ui);
                         ui.spacer();
                         if ui
                             .button("打开保存目录")
@@ -565,6 +595,7 @@ impl NativeApp {
                     });
                 });
         });
+        self.update_dialog(ui);
         self.draw_connect(ui);
         self.draw_tasks(ui);
         self.poll_settings();

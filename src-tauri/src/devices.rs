@@ -77,7 +77,7 @@ impl Device {
 }
 
 impl SessionInfo {
-    fn active(&self) -> bool {
+    pub(super) fn active(&self) -> bool {
         matches!(self.status, "running" | "starting")
     }
 }
